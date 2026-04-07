@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTest | Mini testlar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --bg-light: #f9fafc;
+            --surface-light: #ffffff;
+            --text-light: #1e293b;
+            --text-secondary-light: #64748b;
+            --border-light: #e2e8f0;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        [data-theme="dark"] {
+            --bg-light: #0f172a;
+            --surface-light: #1e293b;
+            --text-light: #f1f5f9;
+            --text-secondary-light: #94a3b8;
+            --border-light: #334155;
+        }
+
+        body {
+            background: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            background: var(--surface-light);
+            border-radius: 48px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            padding: 24px 48px;
+            background: var(--surface-light);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            color: var(--text-secondary-light);
+            font-size: 14px;
+        }
+
+        /* Right section */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* User info */
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 15px;
+            padding: 8px 20px;
+            background: var(--bg-light);
+            border-radius: 50px;
+            border: 1px solid var(--border-light);
+        }
+
+        .user-info span {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .user-info i {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: var(--error);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 100px;
+            border: none;
+            background: var(--bg-light);
+            color: var(--text-secondary-light);
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .theme-btn .fa-sun,
+        .theme-btn .fa-moon {
+            position: absolute;
+            transition: opacity 0.3s ease;
+        }
+
+        [data-theme="light"] .theme-btn .fa-sun {
+            opacity: 1;
+            color: #f59e0b;
+        }
+        [data-theme="light"] .theme-btn .fa-moon {
+            opacity: 0;
+        }
+
+        [data-theme="dark"] .theme-btn .fa-moon {
+            opacity: 1;
+            color: #8b5cf6;
+        }
+        [data-theme="dark"] .theme-btn .fa-sun {
+            opacity: 0;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 48px;
+            min-height: calc(100vh - 120px);
+        }
+
+        /* Auth section */
+        .auth-section {
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .auth-header p {
+            color: var(--text-secondary-light);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            background: var(--bg-light);
+            padding: 8px;
+            border-radius: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary-light);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .auth-form {
+            background: var(--bg-light);
+            padding: 48px;
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .auth-form:hover {
+            box-shadow: 0 20px 40px -15px var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary-light);
+        }
+
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+            padding: 18px 20px 18px 52px;
+            background: var(--surface-light);
+            border: 2px solid var(--border-light);
+            border-radius: 18px;
+            font-size: 16px;
+            color: var(--text-light);
+            outline: none;
+        }
+
+        .input-wrapper input:focus, .input-wrapper select:focus {
+            border-color: var(--primary);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 18px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Subjects section */
+        .subjects-section {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .welcome-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .welcome-header p {
+            color: var(--text-secondary-light);
+            font-size: 18px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .subject-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 32px;
+            padding: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -15px var(--primary);
+        }
+
+        .subject-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .subject-icon i {
+            font-size: 36px;
+            color: white;
+        }
+
+        .subject-card h3 {
+            font-size: 24px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .subject-card p {
+            color: var(--text-secondary-light);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .test-count {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--surface-light);
+            border-radius: 30px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .difficulty {
+            display: flex;
+            gap: 4px;
+        }
+
+        .difficulty i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        /* Test section */
+        .test-section {
+            display: none;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .back-btn {
+            padding: 14px 28px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            color: var(--text-light);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .progress-info {
+            padding: 14px 28px;
+            background: var(--bg-light);
+            border-radius: 18px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .timer {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            padding: 48px;
+            margin-bottom: 32px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-number {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .question-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .option {
+            padding: 20px 24px;
+            background: var(--surface-light);
+            border: 2px solid var(--border-light);
+            border-radius: 24px;
+            color: var(--text-light);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option::before {
+            content: attr(data-letter);
+            width: 36px;
+            height: 36px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        .option.selected::before {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .next-btn {
+            padding: 18px 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            float: right;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover:not(:disabled) {
+            transform: translateX(5px);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results section */
+        .results-section {
+            display: none;
+            text-align: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .result-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            padding: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .result-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .result-icon i {
+            font-size: 50px;
+            color: white;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+        }
+
+        .score-circle span {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .result-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .detail-label {
+            color: var(--text-secondary-light);
+            font-size: 14px;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .result-btn {
+            padding: 15px 30px;
+            border: 1px solid var(--border-light);
+            background: var(--surface-light);
+            color: var(--text-light);
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        .result-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+            .auth-form {
+                padding: 24px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .result-details {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .header-right {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>EduTest</h1>
+                    <p>Mini testlar</p>
+                </div>
+            </div>
+
+            <!-- Right section with user info and theme toggle -->
+            <div class="header-right">
+                <!-- User info and logout (hidden by default) -->
+                <div class="user-info" id="userInfo">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userNameDisplay"></span>
+                    <button class="logout-btn" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Chiqish</span>
+                    </button>
+                </div>
+
+                <!-- Theme toggle -->
+                <div class="theme-toggle">
+                    <button class="theme-btn" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Auth Section -->
+            <div class="auth-section" id="authSection">
+                <div class="auth-header">
+                    <h2>EduTest platformasiga xush kelibsiz</h2>
+                    <p>Kirish yoki ro'yxatdan o'tish orqali testlarni boshlang</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="loginTab">Kirish</button>
+                    <button class="auth-tab" id="registerTab">Ro'yxatdan o'tish</button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label>Email manzil</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Parol</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button class="auth-btn" onclick="handleLogin()">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </button>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form" id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label>To'liq ism</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regName" placeholder="Alisher Navoiy">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email manzil</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="regEmail" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Parol</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regPassword" placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button class="auth-btn" onclick="handleRegister()">
+                        <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subjects Section -->
+            <div class="subjects-section" id="subjectsSection">
+                <div class="welcome-header">
+                    <h2 id="welcomeUser">Assalomu alaykum!</h2>
+                    <p>Bugun qaysi fan bo'yicha bilimingizni sinab ko'rasiz?</p>
+                </div>
+                <div class="subjects-grid" id="subjectsGrid"></div>
+            </div>
+
+            <!-- Test Section -->
+            <div class="test-section" id="testSection">
+                <div class="test-header">
+                    <button class="back-btn" onclick="backToSubjects()">
+                        <i class="fas fa-arrow-left"></i> Ortga
+                    </button>
+                    <div class="progress-info" id="testProgress"></div>
+                    <div class="timer" id="timer">
+                        <i class="far fa-clock"></i>
+                        <span id="timeLeft">20:00</span>
+                    </div>
+                </div>
+                <div id="testContent"></div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2 style="color: var(--text-light);">Test yakunlandi!</h2>
+                    <div class="score-circle">
+                        <span id="scoreResult">0/0</span>
+                    </div>
+                    
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <div class="detail-value" id="correctCount">0</div>
+                            <div class="detail-label">To'g'ri</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-value" id="wrongCount">0</div>
+                            <div class="detail-label">Noto'g'ri</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-value" id="accuracy">0%</div>
+                            <div class="detail-label">Aniqlik</div>
+                        </div>
+                    </div>
+
+                    <div class="result-message" style="color: var(--text-light); font-size: 24px; margin: 20px 0;" id="resultMessage"></div>
+                    
+                    <div class="result-actions">
+                        <button class="result-btn" onclick="backToSubjects()">
+                            <i class="fas fa-book"></i> Boshqa fan
+                        </button>
+                        <button class="result-btn primary" onclick="restartTest()">
+                            <i class="fas fa-redo-alt"></i> Qayta topshirish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        document.documentElement.setAttribute('data-theme', 'light');
+
+        // Auth tabs
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        });
+
+        // Fanlar ro'yxati (sinf yozuvlari olib tashlangan)
+        const subjects = [
+            { 
+                id: 1, 
+                name: 'Matematika', 
+                icon: 'fa-calculator', 
+                tests: 8, 
+                description: 'Kasrlar, tenglamalar, foizlar, geometrik shakllar',
+                difficulty: 3
+            },
+            { 
+                id: 2, 
+                name: 'Ona tili', 
+                icon: 'fa-book-open', 
+                tests: 8, 
+                description: 'So\'z yasalishi, gap tahlili, tinish belgilari',
+                difficulty: 3
+            },
+            { 
+                id: 3, 
+                name: 'Tabiiy fanlar', 
+                icon: 'fa-leaf', 
+                tests: 8, 
+                description: 'Ekosistema, organizmlar, fizik hodisalar',
+                difficulty: 3
+            },
+            { 
+                id: 4, 
+                name: 'Ingliz tili', 
+                icon: 'fa-language', 
+                tests: 8, 
+                description: 'Zamonlar, fe\'llar, dialog, matn',
+                difficulty: 3
+            },
+            { 
+                id: 5, 
+                name: 'Tarix', 
+                icon: 'fa-landmark', 
+                tests: 8, 
+                description: 'Qadimgi davlatlar, buyuk shaxslar, sanalar',
+                difficulty: 3
+            },
+            { 
+                id: 6, 
+                name: 'Geografiya', 
+                icon: 'fa-globe', 
+                tests: 8, 
+                description: 'Materiklar, okeanlar, iqlim, tabiat zonalari',
+                difficulty: 3
+            }
+        ];
+
+        // Testlar (o'rtacha qiyinlikda)
+        const tests = {
+            // MATEMATIKA
+            1: [
+                { 
+                    question: "3/4 + 2/5 = ?",
+                    options: ["23/20", "5/9", "1/2", "15/20"],
+                    correct: 0
+                },
+                { 
+                    question: "15 ning 40% i nechaga teng?",
+                    options: ["4", "6", "8", "10"],
+                    correct: 1
+                },
+                { 
+                    question: "Tenglamani yeching: 3x + 7 = 22",
+                    options: ["x = 3", "x = 5", "x = 7", "x = 9"],
+                    correct: 1
+                },
+                { 
+                    question: "To'g'ri to'rtburchakning bo'yi 12 sm, eni 8 sm. Yuzi necha sm²?",
+                    options: ["96", "84", "72", "64"],
+                    correct: 0
+                },
+                { 
+                    question: "5, 8, 11, 14, ... qatorning keyingi soni?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 2
+                },
+                { 
+                    question: "0.25 ni kasr ko'rinishida ifodalang",
+                    options: ["1/4", "1/5", "2/5", "3/4"],
+                    correct: 0
+                },
+                { 
+                    question: "48 : 6 + 4 × 3 = ?",
+                    options: ["20", "18", "16", "14"],
+                    correct: 0
+                },
+                { 
+                    question: "Kvadratning perimetri 36 sm. Uning tomoni uzunligi?",
+                    options: ["6 sm", "8 sm", "9 sm", "12 sm"],
+                    correct: 2
+                }
+            ],
+            
+            // ONA TILI
+            2: [
+                { 
+                    question: "Qaysi so'z yasama?",
+                    options: ["kitob", "kitobxon", "daftar", "qalam"],
+                    correct: 1
+                },
+                { 
+                    question: "'Daraxtlarning barglari sarg'aydi' gapida kesim qaysi?",
+                    options: ["daraxtlarning", "barglari", "sarg'aydi", "hech biri"],
+                    correct: 2
+                },
+                { 
+                    question: "Qaysi gapda tinish belgisi to'g'ri qo'yilgan?",
+                    options: ["Men, maktabga bordim", "Men maktabga bordim.", "Men maktabga bordim", "Men maktabga, bordim"],
+                    correct: 1
+                },
+                { 
+                    question: "'Baland' so'zining antonimi?",
+                    options: ["uzun", "past", "katta", "chiroyli"],
+                    correct: 1
+                },
+                { 
+                    question: "Qaysi so'z bir nechta ma'noga ega?",
+                    options: ["stol", "til", "daftar", "qalam"],
+                    correct: 1
+                },
+                { 
+                    question: "'Men kitob o'qidim' gapidagi kelishik?",
+                    options: ["bosh", "qaratqich", "tushum", "jo'nalish"],
+                    correct: 2
+                },
+                { 
+                    question: "Qaysi so'z tarkibida qo'shimcha bor?",
+                    options: ["bola", "bolalar", "aka", "opa"],
+                    correct: 1
+                },
+                { 
+                    question: "'Chiroyli' so'zining ma'nodoshi?",
+                    options: ["go'zal", "yomon", "katta", "kichik"],
+                    correct: 0
+                }
+            ],
+            
+            // TABIIY FANLAR
+            3: [
+                { 
+                    question: "Fotosintez jarayoni qayerda sodir bo'ladi?",
+                    options: ["ildizda", "bargda", "poyada", "gulda"],
+                    correct: 1
+                },
+                { 
+                    question: "Yer atmosferasining eng pastki qatlami?",
+                    options: ["troposfera", "stratosfera", "mezosfera", "termosfera"],
+                    correct: 0
+                },
+                { 
+                    question: "Suvning qaynash harorati (normal bosimda)?",
+                    options: ["50°C", "100°C", "150°C", "200°C"],
+                    correct: 1
+                },
+                { 
+                    question: "O'simliklarning suv va mineral moddalarni so'rish organi?",
+                    options: ["barg", "poya", "ildiz", "gul"],
+                    correct: 2
+                },
+                { 
+                    question: "Qaysi hayvon sut emizuvchi emas?",
+                    options: ["kit", "delfin", "tovuq", "sher"],
+                    correct: 2
+                },
+                { 
+                    question: "Yer Quyosh atrofida necha kunda aylanib chiqadi?",
+                    options: ["24 soat", "30 kun", "365 kun", "12 oy"],
+                    correct: 2
+                },
+                { 
+                    question: "Magnitning qaysi qutblari bir-birini tortadi?",
+                    options: ["bir xil", "qarama-qarshi", "hech qachon", "faqat shimol"],
+                    correct: 1
+                },
+                { 
+                    question: "Inson tanasida necha xil qon guruhi bor?",
+                    options: ["2", "3", "4", "5"],
+                    correct: 2
+                }
+            ],
+            
+            // INGLIZ TILI
+            4: [
+                { 
+                    question: "'She is reading a book' gapining zamoni?",
+                    options: ["Present Simple", "Present Continuous", "Past Simple", "Future Simple"],
+                    correct: 1
+                },
+                { 
+                    question: "'Yesterday' so'zi qaysi zamonga tegishli?",
+                    options: ["Present", "Past", "Future", "Continuous"],
+                    correct: 1
+                },
+                { 
+                    question: "'I ___ to school every day' (boraman)",
+                    options: ["go", "goes", "went", "going"],
+                    correct: 0
+                },
+                { 
+                    question: "'Big' so'zining qiyosiy darajasi?",
+                    options: ["bigger", "more big", "biger", "biggest"],
+                    correct: 0
+                },
+                { 
+                    question: "'Children' so'zining birlik shakli?",
+                    options: ["child", "childs", "childrens", "kid"],
+                    correct: 0
+                },
+                { 
+                    question: "'He ___ playing football now'",
+                    options: ["is", "are", "am", "be"],
+                    correct: 0
+                },
+                { 
+                    question: "'Good' so'zining qiyosiy darajasi?",
+                    options: ["gooder", "better", "more good", "best"],
+                    correct: 1
+                },
+                { 
+                    question: "'We will go to the park' gapining zamoni?",
+                    options: ["Present", "Past", "Future", "Continuous"],
+                    correct: 2
+                }
+            ],
+            
+            // TARIX
+            5: [
+                { 
+                    question: "Amir Temur qachon tug'ilgan?",
+                    options: ["1336", "1405", "1370", "1390"],
+                    correct: 0
+                },
+                { 
+                    question: "Buyuk ipak yo'li qaysi asrlarda rivojlangan?",
+                    options: ["Miloddan avvalgi", "Milodiy I asr", "Milodiy II asr", "O'rta asrlarda"],
+                    correct: 3
+                },
+                { 
+                    question: "Alisher Navoiyning mashhur asari?",
+                    options: ["Xamsa", "Boburnoma", "Temur tuzuklari", "Qutadg'u bilig"],
+                    correct: 0
+                },
+                { 
+                    question: "Samarqanddagi Registon maydonida nechta madrasa bor?",
+                    options: ["1", "2", "3", "4"],
+                    correct: 2
+                },
+                { 
+                    question: "O'zbekiston mustaqillikka erishgan yil?",
+                    options: ["1990", "1991", "1992", "1993"],
+                    correct: 1
+                },
+                { 
+                    question: "Beruniy qaysi soha olimi?",
+                    options: ["tarix", "matematika", "astronomiya", "barcha javoblar to'g'ri"],
+                    correct: 3
+                },
+                { 
+                    question: "Xorazm Ma'mun akademiyasi qayerda joylashgan?",
+                    options: ["Buxoro", "Samarqand", "Xiva", "Toshkent"],
+                    correct: 2
+                },
+                { 
+                    question: "Jaloliddin Manguberdi kimga qarshi kurashgan?",
+                    options: ["mo'g'ullar", "fransuzlar", "inglizlar", "xitoylar"],
+                    correct: 0
+                }
+            ],
+            
+            // GEOGRAFIYA
+            6: [
+                { 
+                    question: "Dunyodagi eng katta okean?",
+                    options: ["Atlantika", "Tinch", "Hind", "Shimoliy Muz"],
+                    correct: 1
+                },
+                { 
+                    question: "O'zbekistonning eng katta cho'li?",
+                    options: ["Sahroi Kabir", "Gobi", "Qizilqum", "Qoraqum"],
+                    correct: 2
+                },
+                { 
+                    question: "Eng baland cho'qqi?",
+                    options: ["Everest", "Elbrus", "Mont Blan", "Kilimanjaro"],
+                    correct: 0
+                },
+                { 
+                    question: "Orol dengizi qayerda joylashgan?",
+                    options: ["Qozog'istonda", "O'zbekistonda", "Ikkala davlatda", "Turkmanistonda"],
+                    correct: 2
+                },
+                { 
+                    question: "Yer sharida nechta qit'a bor?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 1
+                },
+                { 
+                    question: "Amudaryo qayerga quyiladi?",
+                    options: ["Orol dengizi", "Kaspiy dengizi", "Sirdaryo", "Qora dengiz"],
+                    correct: 0
+                },
+                { 
+                    question: "Eng uzun daryo?",
+                    options: ["Nil", "Amazon", "Missisipi", "Yangsi"],
+                    correct: 0
+                },
+                { 
+                    question: "O'zbekistonning eng katta viloyati?",
+                    options: ["Samarqand", "Buxoro", "Navoiy", "Qashqadaryo"],
+                    correct: 2
+                }
+            ]
+        };
+
+        // State
+        let currentUser = null;
+        let currentSubject = null;
+        let currentTest = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let score = 0;
+        let timerInterval = null;
+        let timeLeft = 1200; // 20 minutes
+
+        // Display subjects with difficulty stars
+        function displaySubjects() {
+            const grid = document.getElementById('subjectsGrid');
+            grid.innerHTML = '';
+            subjects.forEach(subject => {
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.onclick = () => startTest(subject.id);
+                
+                // Create difficulty stars
+                let stars = '';
+                for (let i = 0; i < 5; i++) {
+                    if (i < subject.difficulty) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                card.innerHTML = `
+                    <div class="subject-icon"><i class="fas ${subject.icon}"></i></div>
+                    <h3>${subject.name}</h3>
+                    <p>${subject.description}</p>
+                    <div class="card-footer">
+                        <span class="test-count"><i class="far fa-file-alt"></i> ${subject.tests} ta test</span>
+                        <div class="difficulty">
+                            ${stars}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Handle login
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                currentUser = { 
+                    name: email.split('@')[0],
+                    email: email
+                };
+                
+                // Show user info and hide auth section
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('userNameDisplay').textContent = currentUser.name;
+                document.getElementById('authSection').style.display = 'none';
+                document.getElementById('subjectsSection').style.display = 'block';
+                document.getElementById('welcomeUser').textContent = `Xush kelibsiz, ${currentUser.name}!`;
+                
+                displaySubjects();
+                showNotification('Muvaffaqiyatli kirdingiz!', 'success');
+            } else {
+                showNotification('Iltimos, barcha maydonlarni to\'ldiring!', 'error');
+            }
+        }
+
+        // Handle register
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (name && email && password) {
+                currentUser = { 
+                    name: name,
+                    email: email 
+                };
+                
+                // Show user info and hide auth section
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('userNameDisplay').textContent = name;
+                document.getElementById('authSection').style.display = 'none';
+                document.getElementById('subjectsSection').style.display = 'block';
+                document.getElementById('welcomeUser').textContent = `Xush kelibsiz, ${name}!`;
+                
+                displaySubjects();
+                showNotification('Muvaffaqiyatli ro\'yxatdan o\'tdingiz!', 'success');
+            } else {
+                showNotification('Iltimos, barcha maydonlarni to\'ldiring!', 'error');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('subjectsSection').style.display = 'none';
+            document.getElementById('testSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('authSection').style.display = 'block';
+            
+            // Clear forms
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            
+            showNotification('Tizimdan chiqdingiz!', 'info');
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 16px 24px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #10b981, #059669)' : 
+                             type === 'error' ? 'linear-gradient(135deg, #ef4444, #dc2626)' : 
+                             'linear-gradient(135deg, #6366f1, #8b5cf6)'};
+                color: white;
+                border-radius: 16px;
+                font-weight: 500;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                z-index: 9999;
+                animation: slideInRight 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Start test
+        function startTest(subjectId) {
+            currentSubject = subjectId;
+            currentTest = tests[subjectId];
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            score = 0;
+            timeLeft = 1200; // 20 minutes
+
+            document.getElementById('subjectsSection').style.display = 'none';
+            document.getElementById('testSection').style.display = 'block';
+
+            displayQuestion();
+            startTimer();
+        }
+
+        // Display question
+        function displayQuestion() {
+            const testContent = document.getElementById('testContent');
+            const question = currentTest[currentQuestionIndex];
+            document.getElementById('testProgress').textContent = `${currentQuestionIndex + 1} / ${currentTest.length} savol`;
+
+            let optionsHtml = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            question.options.forEach((option, index) => {
+                optionsHtml += `<div class="option" onclick="selectOption(${index})" data-letter="${letters[index]}">${option}</div>`;
+            });
+
+            testContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">${currentQuestionIndex + 1}-savol</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-grid">${optionsHtml}</div>
+                </div>
+                <button class="next-btn" onclick="nextQuestion()" ${userAnswers[currentQuestionIndex] === undefined ? 'disabled' : ''}>
+                    Keyingi <i class="fas fa-arrow-right"></i>
+                </button>
+            `;
+
+            if (userAnswers[currentQuestionIndex] !== undefined) {
+                const options = document.querySelectorAll('.option');
+                if (options[userAnswers[currentQuestionIndex]]) {
+                    options[userAnswers[currentQuestionIndex]].classList.add('selected');
+                }
+            }
+        }
+
+        // Select option
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            userAnswers[currentQuestionIndex] = index;
+            document.querySelector('.next-btn').disabled = false;
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                showNotification('Iltimos, javobni tanlang!', 'error');
+                return;
+            }
+            if (currentQuestionIndex < currentTest.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show results
+        function showResults() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            score = userAnswers.filter((ans, idx) => ans === currentTest[idx].correct).length;
+            const totalQuestions = currentTest.length;
+            const wrongAnswers = totalQuestions - score;
+            const percentage = (score / totalQuestions) * 100;
+            
+            document.getElementById('testSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            document.getElementById('scoreResult').textContent = `${score}/${totalQuestions}`;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('wrongCount').textContent = wrongAnswers;
+            document.getElementById('accuracy').textContent = `${percentage.toFixed(0)}%`;
+            
+            let message = '';
+            let emoji = '';
+            
+            if (percentage >= 85) {
+                message = "Ajoyib! Siz bu fanni mukammal bilasiz!";
+                emoji = "🏆";
+            } else if (percentage >= 70) {
+                message = "Yaxshi natija! Ozgina takrorlash kerak.";
+                emoji = "📚";
+            } else if (percentage >= 50) {
+                message = "O'rtacha. Darslarni ko'proq takrorlang!";
+                emoji = "✏️";
+            } else {
+                message = "Qayta urinib ko'ring! Albatta yaxshi natijaga erishasiz!";
+                emoji = "💪";
+            }
+            
+            document.getElementById('resultMessage').textContent = `${emoji} ${message}`;
+        }
+
+        // Timer
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timeLeft').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        // Back to subjects
+        function backToSubjects() {
+            if (timerInterval) clearInterval(timerInterval);
+            document.getElementById('testSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('subjectsSection').style.display = 'block';
+        }
+
+        // Restart test
+        function restartTest() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            score = 0;
+            timeLeft = 1200;
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('testSection').style.display = 'block';
+            displayQuestion();
+            startTimer();
+        }
+
+        // Global functions
+        window.selectOption = selectOption;
+        window.nextQuestion = nextQuestion;
+        window.handleLogin = handleLogin;
+        window.handleRegister = handleRegister;
+        window.handleLogout = handleLogout;
+        window.startTest = startTest;
+        window.backToSubjects = backToSubjects;
+        window.restartTest = restartTest;
+
+        // Add animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

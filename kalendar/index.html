@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Tadbirlar Kalendari - Rol Tanlash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        :root {
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --accent-primary: #3498db;
+            --accent-secondary: #2980b9;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --border-color: #e9ecef;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --sidebar-bg: #2c3e50;
+            --sidebar-text: #ecf0f1;
+            --sidebar-hover: #34495e;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-card: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-primary: #3498db;
+            --accent-secondary: #5faee3;
+            --border-color: #404040;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --sidebar-bg: #1e1e1e;
+            --sidebar-text: #ffffff;
+            --sidebar-hover: #333333;
+        }
+
+        body {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Container */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Role Selection Card */
+        .role-selection-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.5s ease;
+        }
+
+        [data-theme="dark"] .role-selection-card {
+            background: rgba(45, 45, 45, 0.95);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .role-selection-card h1 {
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .role-selection-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .role-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 2rem 1rem;
+            border: none;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+
+        .role-btn i {
+            font-size: 3rem;
+        }
+
+        .role-btn.admin {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .role-btn.student {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .role-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+
+        .role-btn.selected {
+            border: 4px solid var(--accent-primary);
+            transform: scale(1.05);
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            border-radius: 15px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .auth-form {
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .info-text {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            bottom: 0;
+            width: 280px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 2rem 0;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            left: 1rem;
+            bottom: 1rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            z-index: 101;
+        }
+
+        .user-info-sidebar {
+            padding: 0 1.5rem 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .user-avatar {
+            font-size: 4rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        .user-name-sidebar {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-role-sidebar {
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            background: rgba(52, 152, 219, 0.2);
+            padding: 0.25rem 1rem;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu li {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu li:hover {
+            background-color: var(--sidebar-hover);
+            border-left-color: var(--accent-primary);
+        }
+
+        .sidebar-menu li.active {
+            background-color: var(--sidebar-hover);
+            border-left-color: var(--accent-primary);
+        }
+
+        .sidebar-menu li i {
+            width: 20px;
+            color: var(--accent-primary);
+        }
+
+        .content-area {
+            margin-left: 280px;
+            padding: 2rem;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+        }
+
+        /* Calendar */
+        .calendar-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-navigation {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .month-navigation button {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .month-navigation button:hover {
+            background: var(--border-color);
+        }
+
+        .current-month {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .weekday {
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: bold;
+            color: var(--text-secondary);
+            background: var(--bg-primary);
+            border-radius: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--accent-primary);
+            transform: scale(1.02);
+        }
+
+        .calendar-day.empty {
+            background: var(--bg-primary);
+            cursor: default;
+        }
+
+        .day-number {
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-dot {
+            width: 100%;
+            height: 4px;
+            background: var(--accent-primary);
+            border-radius: 2px;
+            margin-bottom: 2px;
+        }
+
+        /* Events Management */
+        .events-management {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-event-form {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .add-event-form.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .events-table th {
+            text-align: left;
+            padding: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .events-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon.edit {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-icon.delete {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-icon:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .event-card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .event-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .event-detail i {
+            width: 20px;
+            color: var(--accent-primary);
+        }
+
+        .event-description {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 99;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .role-buttons {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                z-index: 1000;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+
+            .content-area {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .calendar {
+                grid-template-columns: repeat(7, minmax(40px, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .events-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Maktab Kalendar</span>
+        </div>
+        
+        <div class="nav-controls">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Rol Tanlash Kartasi -->
+        <div class="role-selection-card" id="roleSelectionCard">
+            <h1>Maktab Tadbirlar Kalendari</h1>
+            <p>Davom etish uchun rolingizni tanlang</p>
+            
+            <div class="role-buttons">
+                <button class="role-btn admin" onclick="selectRole('admin')" id="adminRoleBtn">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Admin</span>
+                </button>
+                <button class="role-btn student" onclick="selectRole('student')" id="studentRoleBtn">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>O'quvchi</span>
+                </button>
+            </div>
+
+            <!-- Auth Forms (dastlab yashirin) -->
+            <div class="auth-container" id="authContainer" style="display: none;">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchAuthTab('login')">Kirish</div>
+                    <div class="auth-tab" onclick="switchAuthTab('register')">Ro'yxatdan O'tish</div>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form active" id="loginForm">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required placeholder="Emailingizni kiriting">
+                        </div>
+                        <div class="form-group">
+                            <label>Parol</label>
+                            <input type="password" id="loginPassword" required placeholder="Parolingizni kiriting">
+                        </div>
+                        <button type="submit" class="btn">Kirish</button>
+                    </form>
+                    <div class="info-text" id="loginInfo"></div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form" id="registerForm">
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Ism Familya</label>
+                            <input type="text" id="registerName" required placeholder="Ism Familyangiz">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="registerEmail" required placeholder="Emailingiz">
+                        </div>
+                        <div class="form-group">
+                            <label>Parol</label>
+                            <input type="password" id="registerPassword" required placeholder="Parol">
+                        </div>
+                        <button type="submit" class="btn">Ro'yxatdan O'tish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="user-info-sidebar">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-name-sidebar" id="sidebarUserName">Ism Familya</div>
+                    <div class="user-role-sidebar" id="sidebarUserRole">Admin</div>
+                </div>
+
+                <ul class="sidebar-menu" id="sidebarMenu">
+                    <!-- Dinamik to'ldiriladi -->
+                </ul>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea">
+                <!-- Admin Dashboard -->
+                <div id="adminDashboard" class="dashboard-content" style="display: none;">
+                    <div class="welcome-card">
+                        <h2>Xush kelibsiz, <span id="adminName">Admin</span>!</h2>
+                        <p>Siz admin paneldasiz. Bu yerda barcha tadbirlarni boshqarishingiz mumkin.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalEvents">0</h3>
+                                <p>Jami Tadbirlar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>O'quvchilar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+                            <div class="stat-info">
+                                <h3 id="thisMonthEvents">0</h3>
+                                <p>Shu Oydagi Tadbirlar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events Management -->
+                    <div class="events-management">
+                        <div class="events-header">
+                            <h2>Tadbirlarni Boshqarish</h2>
+                            <button class="btn" onclick="toggleAddEventForm()"><i class="fas fa-plus"></i> Yangi Tadbir</button>
+                        </div>
+
+                        <!-- Add Event Form -->
+                        <div class="add-event-form" id="addEventForm">
+                            <form onsubmit="handleAddEvent(event)">
+                                <div class="form-group">
+                                    <label>Tadbir Nomi</label>
+                                    <input type="text" id="eventTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Sana</label>
+                                    <input type="date" id="eventDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Vaqt</label>
+                                    <input type="time" id="eventTime">
+                                </div>
+                                <div class="form-group">
+                                    <label>Manzil</label>
+                                    <input type="text" id="eventLocation">
+                                </div>
+                                <div class="form-group">
+                                    <label>Tavsif</label>
+                                    <textarea id="eventDescription" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn">Saqlash</button>
+                                <button type="button" class="btn" onclick="toggleAddEventForm()" style="background: var(--danger-color);">Bekor qilish</button>
+                            </form>
+                        </div>
+
+                        <!-- Events Table -->
+                        <table class="events-table">
+                            <thead>
+                                <tr>
+                                    <th>Tadbir Nomi</th>
+                                    <th>Sana</th>
+                                    <th>Vaqt</th>
+                                    <th>Manzil</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTableBody">
+                                <!-- Dinamik to'ldiriladi -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Student Dashboard -->
+                <div id="studentDashboard" class="dashboard-content" style="display: none;">
+                    <div class="welcome-card">
+                        <h2>Xush kelibsiz, <span id="studentName">O'quvchi</span>!</h2>
+                        <p>Maktab tadbirlari kalendarini ko'rishingiz mumkin.</p>
+                    </div>
+
+                    <!-- Calendar Section -->
+                    <div class="calendar-section">
+                        <div class="calendar-header">
+                            <div class="month-navigation">
+                                <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                                <span class="current-month" id="currentMonth"></span>
+                                <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="calendar" id="calendar">
+                            <!-- Hafta kunlari -->
+                            <div class="weekday">Du</div>
+                            <div class="weekday">Se</div>
+                            <div class="weekday">Ch</div>
+                            <div class="weekday">Pa</div>
+                            <div class="weekday">Ju</div>
+                            <div class="weekday">Sh</div>
+                            <div class="weekday">Ya</div>
+                        </div>
+                    </div>
+
+                    <!-- Events List -->
+                    <h2>Barcha Tadbirlar</h2>
+                    <div class="events-grid" id="eventsGrid">
+                        <!-- Dinamik to'ldiriladi -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button (faqat dashboardda ko'rinadi) -->
+    <button class="back-btn" id="backBtn" onclick="goBackToRoleSelection()" style="display: none;">
+        <i class="fas fa-arrow-left"></i>
+        Bosh sahifaga qaytish
+    </button>
+
+    <script>
+        // Ma'lumotlar
+        let users = [
+            {
+                id: 1,
+                name: "Admin User",
+                email: "m@gmail.com",
+                password: "123456",
+                role: "admin"
+            }
+        ];
+
+        let events = [
+            {
+                id: 1,
+                title: "Matematika Olimpiadasi",
+                date: "2024-12-15",
+                time: "10:00",
+                location: "101-xona",
+                description: "Maktab ichki matematika olimpiadasi"
+            },
+            {
+                id: 2,
+                title: "Ota-onalar Yig'ilishi",
+                date: "2024-12-20",
+                time: "15:00",
+                location: "Majlislar zali",
+                description: "1-chorak yakunlari bo'yicha yig'ilish"
+            },
+            {
+                id: 3,
+                title: "Yangi Yil Bayrami",
+                date: "2024-12-28",
+                time: "18:00",
+                location: "Akt zali",
+                description: "Yangi yil bayrami tadbiri"
+            }
+        ];
+
+        let currentUser = null;
+        let selectedRole = null;
+        let currentDate = new Date();
+        let currentYear = currentDate.getFullYear();
+        let currentMonth = currentDate.getMonth();
+
+        // Mavsumiy rejim
+        const themeToggle = document.getElementById('themeToggle');
+        
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        // Rol tanlash
+        window.selectRole = function(role) {
+            selectedRole = role;
+            
+            // Tugmalarni yangilash
+            document.getElementById('adminRoleBtn').classList.remove('selected');
+            document.getElementById('studentRoleBtn').classList.remove('selected');
+            
+            if (role === 'admin') {
+                document.getElementById('adminRoleBtn').classList.add('selected');
+                document.getElementById('loginInfo').innerHTML = 'Admin uchun demo: <strong>m@gmail.com / 123456</strong>';
+            } else {
+                document.getElementById('studentRoleBtn').classList.add('selected');
+                document.getElementById('loginInfo').innerHTML = 'Ro\'yxatdan o\'ting yoki kirish uchun ma\'lumotlaringizni kiriting';
+            }
+            
+            // Auth formalarni ko'rsatish
+            document.getElementById('authContainer').style.display = 'block';
+        };
+
+        // Auth tablarini almashtirish
+        window.switchAuthTab = function(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                forms[0].classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                forms[1].classList.add('active');
+            }
+        };
+
+        // Login
+        window.handleLogin = function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Admin uchun maxsus tekshirish
+            if (selectedRole === 'admin' && email === 'm@gmail.com' && password === '123456') {
+                currentUser = {
+                    id: 1,
+                    name: 'Admin User',
+                    email: 'm@gmail.com',
+                    role: 'admin'
+                };
+                showDashboard();
+                return;
+            }
+            
+            // Oddiy foydalanuvchilar uchun tekshirish
+            const user = users.find(u => u.email === email && u.password === password && u.role === selectedRole);
+            
+            if (user) {
+                currentUser = user;
+                showDashboard();
+            } else {
+                alert('Email yoki parol noto\'g\'ri!');
+            }
+        };
+
+        // Ro'yxatdan o'tish
+        window.handleRegister = function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            // Email bandligini tekshirish
+            if (users.some(u => u.email === email)) {
+                alert('Bu email allaqachon ro\'yxatdan o\'tgan!');
+                return;
+            }
+            
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                role: selectedRole
+            };
+            
+            users.push(newUser);
+            currentUser = newUser;
+            
+            showDashboard();
+        };
+
+        // Dashboardni ko'rsatish
+        function showDashboard() {
+            document.getElementById('roleSelectionCard').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            document.getElementById('backBtn').style.display = 'flex';
+            
+            if (currentUser.role === 'admin') {
+                showAdminDashboard();
+            } else {
+                showStudentDashboard();
+            }
+            
+            updateSidebar();
+        }
+
+        // Sidebarni yangilash
+        function updateSidebar() {
+            document.getElementById('sidebarUserName').textContent = currentUser.name;
+            document.getElementById('sidebarUserRole').textContent = 
+                currentUser.role === 'admin' ? 'Administrator' : 'O\'quvchi';
+            
+            const sidebarMenu = document.getElementById('sidebarMenu');
+            sidebarMenu.innerHTML = '';
+            
+            if (currentUser.role === 'admin') {
+                sidebarMenu.innerHTML = `
+                    <li class="active" onclick="showAdminDashboard()"><i class="fas fa-dashboard"></i> Dashboard</li>
+                    <li onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</li>
+                `;
+            } else {
+                sidebarMenu.innerHTML = `
+                    <li class="active" onclick="showStudentDashboard()"><i class="fas fa-calendar"></i> Kalendar</li>
+                    <li onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</li>
+                `;
+            }
+        }
+
+        // Admin dashboard
+        window.showAdminDashboard = function() {
+            document.getElementById('adminDashboard').style.display = 'block';
+            document.getElementById('studentDashboard').style.display = 'none';
+            
+            document.getElementById('adminName').textContent = currentUser.name;
+            
+            // Statistikalarni yangilash
+            document.getElementById('totalEvents').textContent = events.length;
+            document.getElementById('totalStudents').textContent = users.filter(u => u.role === 'student').length;
+            
+            const thisMonth = new Date().getMonth();
+            const thisMonthEvents = events.filter(e => new Date(e.date).getMonth() === thisMonth).length;
+            document.getElementById('thisMonthEvents').textContent = thisMonthEvents;
+            
+            // Tadbirlar jadvalini yangilash
+            updateEventsTable();
+        };
+
+        // Student dashboard
+        window.showStudentDashboard = function() {
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('studentDashboard').style.display = 'block';
+            
+            document.getElementById('studentName').textContent = currentUser.name;
+            
+            renderCalendar();
+            renderEventsGrid();
+        };
+
+        // Tadbirlar jadvalini yangilash
+        function updateEventsTable() {
+            const tbody = document.getElementById('eventsTableBody');
+            tbody.innerHTML = '';
+            
+            events.sort((a, b) => new Date(a.date) - new Date(b.date))
+                .forEach(event => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${event.title}</td>
+                        <td>${event.date}</td>
+                        <td>${event.time || '--:--'}</td>
+                        <td>${event.location || '---'}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon edit" onclick="editEvent(${event.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon delete" onclick="deleteEvent(${event.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+        }
+
+        // Yangi tadbir qo'shish
+        window.toggleAddEventForm = function() {
+            document.getElementById('addEventForm').classList.toggle('active');
+        };
+
+        window.handleAddEvent = function(e) {
+            e.preventDefault();
+            
+            const newEvent = {
+                id: events.length + 1,
+                title: document.getElementById('eventTitle').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                location: document.getElementById('eventLocation').value,
+                description: document.getElementById('eventDescription').value
+            };
+            
+            events.push(newEvent);
+            
+            // Formani tozalash va yopish
+            e.target.reset();
+            toggleAddEventForm();
+            
+            // Ma'lumotlarni yangilash
+            updateEventsTable();
+            renderEventsGrid();
+            renderCalendar();
+            
+            alert('Tadbir muvaffaqiyatli qo\'shildi!');
+        };
+
+        // Tadbirni tahrirlash
+        window.editEvent = function(id) {
+            const event = events.find(e => e.id === id);
+            if (event) {
+                document.getElementById('eventTitle').value = event.title;
+                document.getElementById('eventDate').value = event.date;
+                document.getElementById('eventTime').value = event.time || '';
+                document.getElementById('eventLocation').value = event.location || '';
+                document.getElementById('eventDescription').value = event.description;
+                
+                toggleAddEventForm();
+                
+                // Eski tadbirni o'chirish
+                events = events.filter(e => e.id !== id);
+                updateEventsTable();
+            }
+        };
+
+        // Tadbirni o'chirish
+        window.deleteEvent = function(id) {
+            if (confirm('Bu tadbirni o\'chirishni xohlaysizmi?')) {
+                events = events.filter(e => e.id !== id);
+                updateEventsTable();
+                renderEventsGrid();
+                renderCalendar();
+            }
+        };
+
+        // Kalendarni render qilish
+        function renderCalendar() {
+            const calendar = document.getElementById('calendar');
+            const monthNames = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+            
+            document.getElementById('currentMonth').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Kalendarni tozalash (hafta kunlaridan tashqari)
+            while (calendar.children.length > 7) {
+                calendar.removeChild(calendar.lastChild);
+            }
+            
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            
+            // Bo'sh kunlar
+            const firstDayIndex = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+            
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendar.appendChild(emptyDay);
+            }
+            
+            // Oy kunlari
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayEvents = events.filter(e => e.date === dateStr);
+                
+                let eventDots = '';
+                dayEvents.forEach(() => {
+                    eventDots += '<div class="event-dot"></div>';
+                });
+                
+                dayElement.innerHTML = `
+                    <span class="day-number">${day}</span>
+                    <div class="day-events">
+                        ${eventDots}
+                    </div>
+                `;
+                
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        // Tadbirlar gridini render qilish
+        function renderEventsGrid() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = '';
+            
+            events.sort((a, b) => new Date(a.date) - new Date(b.date))
+                .forEach(event => {
+                    const card = document.createElement('div');
+                    card.className = 'event-card';
+                    
+                    card.innerHTML = `
+                        <h3>${event.title}</h3>
+                        <div class="event-detail">
+                            <i class="fas fa-calendar"></i>
+                            <span>${event.date}</span>
+                        </div>
+                        ${event.time ? `
+                            <div class="event-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>${event.time}</span>
+                            </div>
+                        ` : ''}
+                        ${event.location ? `
+                            <div class="event-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${event.location}</span>
+                            </div>
+                        ` : ''}
+                        <div class="event-description">
+                            ${event.description}
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                });
+        }
+
+        // Oy o'zgartirish
+        window.changeMonth = function(delta) {
+            currentMonth += delta;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        };
+
+        // Sidebar toggle
+        window.toggleSidebar = function() {
+            document.getElementById('sidebar').classList.toggle('open');
+        };
+
+        // Rol tanlashga qaytish
+        window.goBackToRoleSelection = function() {
+            if (confirm('Haqiqatan ham chiqmoqchimisiz?')) {
+                currentUser = null;
+                selectedRole = null;
+                
+                document.getElementById('roleSelectionCard').style.display = 'block';
+                document.getElementById('dashboard').classList.remove('active');
+                document.getElementById('backBtn').style.display = 'none';
+                
+                // Formalarni tozalash
+                document.getElementById('loginForm').reset();
+                document.getElementById('registerForm').reset();
+                
+                // Auth formalarni yashirish
+                document.getElementById('authContainer').style.display = 'none';
+                
+                // Rol tugmalaridan selectionni olib tashlash
+                document.getElementById('adminRoleBtn').classList.remove('selected');
+                document.getElementById('studentRoleBtn').classList.remove('selected');
+            }
+        };
+
+        // Chiqish
+        window.logout = function() {
+            goBackToRoleSelection();
+        };
+    </script>
+</body>
+</html>

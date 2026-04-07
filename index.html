@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Madina Komilova | Portfolio</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* ===== KUNDUZGI REJIM (LIGHT MODE) ===== */
+        :root {
+            --bg-gradient-start: #f6f9fc;
+            --bg-gradient-end: #edf2f7;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-primary: #1a2639;
+            --text-secondary: #40596b;
+            --text-muted: #5d6e7e;
+            --border-color: #e9f0f5;
+            --input-bg: #fafcff;
+            --input-border: #edf2f7;
+            --shadow-color: rgba(0,0,0,0.05);
+            --btn-outline-border: #e0e7ed;
+            --btn-outline-text: #2c3e50;
+            --footer-border: rgba(0,0,0,0.05);
+            --empty-state-bg: rgba(255,255,255,0.6);
+            --empty-state-border: #cbd5e0;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            --card-hover-shadow: 0 30px 45px -15px #4aa3ff80;
+            --profile-avatar-bg: linear-gradient(145deg, #eaf2f8, #d4e6f1);
+            --avatar-color: #2874a6;
+            --avatar-border: white;
+            --skill-bar-bg: #e2e8f0;
+            --skill-fill: #4aa3ff;
+        }
+
+        /* ===== TUNGI REJIM (DARK MODE) ===== */
+        body.dark-mode {
+            --bg-gradient-start: #1a2639;
+            --bg-gradient-end: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.95);
+            --text-primary: #e2e8f0;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --input-bg: #1e293b;
+            --input-border: #334155;
+            --shadow-color: rgba(0,0,0,0.3);
+            --btn-outline-border: #334155;
+            --btn-outline-text: #e2e8f0;
+            --footer-border: #334155;
+            --empty-state-bg: rgba(30, 41, 59, 0.8);
+            --empty-state-border: #334155;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            --card-hover-shadow: 0 30px 45px -15px #5db0ff80;
+            --profile-avatar-bg: linear-gradient(145deg, #2c3e50, #1e2b3a);
+            --avatar-color: #5db0ff;
+            --avatar-border: #334155;
+            --skill-bar-bg: #2d3748;
+            --skill-fill: #5db0ff;
+        }
+
+        body {
+            background: linear-gradient(145deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-primary);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, #4aa3ff0d 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, #9b59b60d 0%, transparent 30%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 25px 30px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            background: linear-gradient(135deg, #3498db, #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--btn-outline-border);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--skill-fill);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            border-color: #4aa3ff;
+            color: #4aa3ff;
+            box-shadow: 0 0 25px #4aa3ff;
+        }
+
+        /* ========== PROFILE CARD ========== */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 35px 45px;
+            border-radius: 50px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 40px -15px var(--shadow-color);
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            background: var(--profile-avatar-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--avatar-color);
+            border: 5px solid var(--avatar-border);
+            box-shadow: 0 20px 30px var(--skill-fill);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-bio {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .profile-bio i {
+            color: #4aa3ff;
+            filter: drop-shadow(0 0 8px #4aa3ff);
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* ========== PROJECTS HEADER ========== */
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .projects-header h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .projects-header h3 i {
+            color: #4aa3ff;
+            filter: drop-shadow(0 0 8px #4aa3ff);
+        }
+
+        /* ========== PROJECT CARDS GRID ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0 60px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: transparent;
+        }
+
+        .project-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .project-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .project-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: flex-end;
+            border-top: 2px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 5px;
+        }
+
+        .project-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4aa3ff;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.2s;
+            text-shadow: 0 0 8px #4aa3ff;
+        }
+
+        .project-link:hover {
+            gap: 15px;
+            color: #5db0ff;
+            text-shadow: 0 0 12px #5db0ff;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 45px;
+            border-radius: 50px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 40px -15px var(--shadow-color);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .section-title i {
+            color: #4aa3ff;
+            filter: drop-shadow(0 0 8px #4aa3ff);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .personal-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .info-item i {
+            color: #4aa3ff;
+            font-size: 18px;
+            width: 25px;
+            filter: drop-shadow(0 0 5px #4aa3ff);
+        }
+
+        /* ========== SKILLS SECTION ========== */
+        .skills-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 45px;
+            border-radius: 50px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 40px -15px var(--shadow-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px var(--skill-fill);
+        }
+
+        .skill-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-card h4 i {
+            font-size: 24px;
+            color: #4aa3ff;
+            filter: drop-shadow(0 0 8px #4aa3ff);
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skill-progress-container {
+            margin-top: 15px;
+        }
+
+        .skill-progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .skill-progress-bar {
+            height: 10px;
+            background: var(--skill-bar-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 100%;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .skill-progress-fill {
+            height: 100%;
+            background: var(--skill-fill);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease;
+            box-shadow: 0 0 15px var(--skill-fill);
+        }
+
+        /* ========== CONTACT SECTION ========== */
+        .contact-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 45px;
+            border-radius: 50px;
+            margin: 50px 0;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 40px -15px var(--shadow-color);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: var(--input-bg);
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -10px var(--skill-fill);
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: #4aa3ff;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px #4aa3ff;
+            filter: drop-shadow(0 0 8px #4aa3ff);
+        }
+
+        .contact-item .contact-info {
+            flex: 1;
+        }
+
+        .contact-item .contact-info h4 {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .contact-item .contact-info p {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--footer-border);
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+            .stats {
+                justify-content: center;
+            }
+            .projects-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            .personal-info {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px 18px; }
+            .avatar { width: 120px; height: 120px; font-size: 50px; }
+            .profile-info h2 { font-size: 28px; }
+            .stats { gap: 20px; }
+            .stat-value { font-size: 24px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            .about-section, .skills-section, .contact-section {
+                padding: 25px;
+            }
+            .skill-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h1>Madina Komilova</h1>
+            </div>
+            <div class="header-buttons">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="profile-card">
+            <div class="avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <div class="profile-info">
+                <h2>Madina Komilova</h2>
+                <div class="profile-bio">
+                    <i class="fas fa-bolt"></i> 
+                    Full-stack Developer & UI/UX enthusiast. 5+ yillik tajriba.
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="projectCount">4</span>
+                        <span class="stat-label">Loyihalar</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">5+</span>
+                        <span class="stat-label">Yillik</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Mijozlar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="projects-header">
+            <h3><i class="fas fa-folder-open"></i> Mening loyihalarim</h3>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="about-section">
+            <h3 class="section-title">
+                <i class="fas fa-user"></i> 
+                Men haqimda
+            </h3>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Men Madina Komilova - Full-stack dasturchi. 5 yildan ortiq vaqt davomida veb-dasturlash sohasida ishlayman. Men mijozlarimga zamonaviy, tezkor va foydalanish uchun qulay veb-ilovalar yaratib beraman.</p>
+                    <p>Mening asosiy maqsadim - murakkab muammolarni oddiy va samarali echimlar bilan hal qilish. Har bir loyihaga individual yondashib, mijozning barcha talablarini inobatga olaman.</p>
+                </div>
+                <div class="personal-info">
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Yosh: 25</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Xorazm, Xiva</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>komilovam2010@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+998 93 460 31 13</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-globe"></i>
+                        <span>Ingliz, Uzbek</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Dizayn, Sayohat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h3 class="section-title">
+                <i class="fas fa-code"></i> 
+                Ko'nikmalarim
+            </h3>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4><i class="fas fa-calculator"></i> Matematika</h4>
+                    <p>Matematik fikrlash, formulalarni tushunish va masalalarni yechishda ijodiy yondashuv.</p>
+                    <div class="skill-progress-container">
+                        <div class="skill-progress-header">
+                            <span>Bilim darajasi</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fab fa-html5"></i> HTML</h4>
+                    <p>Web sahifalarni tuzish, semantik struktura va elementlardan toʻgʻri foydalanish.</p>
+                    <div class="skill-progress-container">
+                        <div class="skill-progress-header">
+                            <span>Bilim darajasi</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fas fa-language"></i> Ingliz tili</h4>
+                    <p>Soʻz boyligi va grammatikani rivojlantirish orqali CEFR darajamni oshirmoqdamen.</p>
+                    <div class="skill-progress-container">
+                        <div class="skill-progress-header">
+                            <span>Bilim darajasi</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fas fa-laptop-code"></i> IT va Dasturlash</h4>
+                    <p>HTML, CSS, va JavaScript orqali web-saytlar yaratish, dizaynni optimallashtirish.</p>
+                    <div class="skill-progress-container">
+                        <div class="skill-progress-header">
+                            <span>Bilim darajasi</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fab fa-js"></i> JavaScript</h4>
+                    <p>Interaktiv tugmalar, animatsiyalar va foydalanuvchi bilan aloqador funksiyalar.</p>
+                    <div class="skill-progress-container">
+                        <div class="skill-progress-header">
+                            <span>Bilim darajasi</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fab fa-css3-alt"></i> CSS</h4>
+                    <p>Web-sahifalarni dizayn qilish, responsive layout va animatsiyalar yaratish.</p>
+                    <div class="skill-progress-container">
+                        <div class="skill-progress-header">
+                            <span>Bilim darajasi</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-progress-bar">
+                            <div class="skill-progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3 class="section-title">
+                <i class="fas fa-address-book"></i> 
+                Bog'lanish
+            </h3>
+            <div class="contact-content">
+                <a href="mailto:komilovam2010@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-info">
+                        <h4>Email</h4>
+                        <p>komilovam2010@gmail.com</p>
+                    </div>
+                </a>
+                <a href="tel:+998934603113" class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div class="contact-info">
+                        <h4>Telefon</h4>
+                        <p>+998 93 460 31 13</p>
+                    </div>
+                </a>
+                <a href="https://t.me/komi1ova_o10" target="_blank" class="contact-item">
+                    <i class="fab fa-telegram"></i>
+                    <div class="contact-info">
+                        <h4>Telegram</h4>
+                        <p>@komi1ova_o10</p>
+                    </div>
+                </a>
+                <a href="https://instagram.com/komi1ova_o10" target="_blank" class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div class="contact-info">
+                        <h4>Instagram</h4>
+                        <p>@m.komi1ova</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Madina Komilova. Barcha huquqlar himoyalangan.</p>
+        </footer>
+    </div>
+
+    <script>
+        (function(){
+            "use strict";
+
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            const savedTheme = localStorage.getItem('portfolio_theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('portfolio_theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('portfolio_theme', 'light');
+                }
+            });
+
+            const projects = [
+                {
+                    id: '1',
+                    title: 'Dars jadvali',
+                    image: 'https://xabar.uz/static/crop/3/5/920__95_3576997520.jpg',
+                    url: 'https://dars-1jadvali.netlify.app'
+                },
+                {
+                    id: '2',
+                    title: 'Maktab oshxonasi',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4JCKswRGOJPPIywftbjC0pcnoClacxJqgLw&s',
+                    url: 'https://resonant-llama-0dcae5.netlify.app'
+                },
+                {
+                    id: '3',
+                    title: 'Onlayn kutubxona',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1Ty30vxP1uYOETceHEX_-5cbcXvFx7uk97A&s',
+                    url: 'https://dapper-dolphin-765e41.netlify.app'
+                },
+                {
+                    id: '4',
+                    title: 'Reyting',
+                    image: 'https://png.klev.club/uploads/posts/2024-04/png-klev-club-zbqm-p-reiting-png-20.png',
+                    url: 'https://reyt1ng.netlify.app'
+                },
+                {
+                    id:'5',
+                    title: 'Maktab kalendari',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9bmp48Ry7pqGK_fSS6cAPQUb_ZHxfKbjX6A&s',
+                    url: 'https://rainbow-parfait-c87d60.netlify.app'
+                },
+                {
+                    id:'6',
+                    title: 'Maktab portali',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7AUZga_7A3mLC_hW90rZTMTiOeym1PWA0aQ&s',
+                    url: 'https://boisterous-macaron-fa3c3a.netlify.app'
+                },
+                {
+                    id:'7',
+                    title: 'Mini testlar',
+                    image: 'https://d8iqbmvu05s9c.cloudfront.net/aiqpo1f3jbzpd0silc6b0qqot9ao',
+                    url: 'https://unique-tulumba-a49082.netlify.app'
+                },
+                {
+                    id: '8',
+                    title: 'Quiz',
+                    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0dtOIklkS8TtoQYoJPRQ2zscy6kppa5rcQg&s',
+                    url: 'https://startling-cascaron-bb01cd.netlify.app'
+                },
+                {
+                    id: '9',
+                    title: 'Sinf albomi',
+                    image: 'https://cdn.textstudio.com/output/sample/normal/9/9/5/4/album-logo-275-14599.png',
+                    url: 'https://delicate-nasturtium-e25195.netlify.app'
+                }
+            ];
+
+            function renderProjects() {
+                const grid = document.getElementById('projectsGrid');
+                if (!grid) return;
+
+                let html = '';
+                projects.forEach(project => {
+                    html += `
+                        <div class="project-card">
+                            <div class="project-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02)), url('${project.image}');">
+                            </div>
+                            <div class="project-content">
+                                <h4 class="project-title">${project.title}</h4>
+                                <div class="project-footer">
+                                    <a href="${project.url}" target="_blank" class="project-link">
+                                        <i class="fas fa-external-link-alt"></i> Ko'rish
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = html;
+            }
+
+            renderProjects();
+            document.getElementById('projectCount').textContent = projects.length;
+        })();
+    </script>
+</body>
+</html>

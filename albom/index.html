@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinf Albomi | 11-A | Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        /* Animated Background */
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(100px); }
+            50% { transform: translateY(-200px) translateX(0); }
+            75% { transform: translateY(-100px) translateX(-100px); }
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .login-box:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+            transition: all 0.5s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px) rotateX(-20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header i {
+            font-size: 5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .login-header h1 {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(102,126,234,0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(118,75,162,0.8)); }
+        }
+
+        .role-switch {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.05);
+            padding: 5px;
+            border-radius: 15px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .role-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+        }
+
+        .role-btn i {
+            margin-right: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 1.2em;
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+            transform: scale(1.02);
+        }
+
+        .input-group input:focus + i {
+            color: #667eea;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(102,126,234,0.4);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 15px;
+        }
+
+        .login-footer p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .login-footer strong {
+            color: #667eea;
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+        }
+
+        .student-panel {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+        }
+
+        .panel-header {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .panel-header h2 {
+            color: white;
+            font-size: 2em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .panel-header h2 i {
+            margin-right: 15px;
+            color: #ffd700;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logout-btn {
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .logout-btn:hover {
+            background: rgba(239,68,68,0.3);
+            border-color: #ef4444;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(239,68,68,0.3);
+        }
+
+        .panel-content {
+            padding: 30px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.5s;
+            animation-fill-mode: both;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.3);
+            border-color: #ffd700;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-info h3 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.5s 0.5s both;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .action-btn i {
+            transition: transform 0.3s;
+        }
+
+        .action-btn:hover i {
+            transform: rotate(360deg);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .btn-success { background: linear-gradient(135deg, #48bb78, #38a169); }
+        .btn-warning { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .btn-info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .btn-purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s 0.6s both;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            padding: 15px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-bar input:focus,
+        .search-bar select:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+
+        .search-bar select option {
+            background: #333;
+            color: white;
+        }
+
+        .search-bar input { flex: 1; }
+
+        /* Table */
+        .table-container {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 40px;
+            animation: fadeIn 0.5s 0.7s both;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        th {
+            text-align: left;
+            padding: 18px 15px;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            font-size: 1.1em;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        tr {
+            transition: all 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-icons i {
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .fa-eye:hover { color: #3b82f6; transform: scale(1.3) rotate(10deg); }
+        .fa-edit:hover { color: #fbbf24; transform: scale(1.3) rotate(10deg); }
+        .fa-trash:hover { color: #ef4444; transform: scale(1.3) rotate(10deg); }
+
+        /* Top Students */
+        .top-students {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .top-student-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .top-student-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .top-student-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .top-student-info h4 {
+            font-size: 1.2em;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .top-student-info p {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .rank {
+            font-size: 1.5em;
+            color: #ffd700;
+            margin-left: auto;
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .event-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            color: white;
+            position: relative;
+        }
+
+        .event-item:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .event-item .event-date {
+            color: #ffd700;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .event-item .event-title {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .event-type {
+            display: inline-block;
+            padding: 6px 15px;
+            background: rgba(255,215,0,0.2);
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+
+        .admin-only {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-only i {
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .admin-only .fa-trash:hover {
+            color: #ef4444;
+            transform: scale(1.2);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #ffd700;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .info {
+            padding: 15px;
+            color: white;
+        }
+
+        .gallery-item .info h4 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .gallery-item .admin-only {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2em;
+            color: white;
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .section-title i {
+            color: #ffd700;
+            animation: bounce 2s infinite;
+        }
+
+        /* Student Grid */
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .student-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            animation: fadeInUp 0.5s;
+        }
+
+        .student-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+
+        .student-icon-container {
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-icon-container::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .student-icon-container::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .student-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: white;
+            border: 3px solid rgba(255,255,255,0.5);
+            z-index: 1;
+        }
+
+        .student-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .student-card:hover .student-overlay {
+            opacity: 1;
+        }
+
+        .student-card-info {
+            padding: 25px;
+            color: white;
+        }
+
+        .student-card-info h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .student-card-info p {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-card-info i {
+            width: 25px;
+            color: #ffd700;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; backdrop-filter: blur(0); }
+            to { opacity: 1; backdrop-filter: blur(10px); }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 30px 30px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+            transform: scale(1.02);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(102,126,234,0.4);
+        }
+
+        /* Alert */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideInRight 0.3s, slideOutRight 0.3s 2.7s forwards;
+            z-index: 2000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .alert.success { border-left: 4px solid #48bb78; }
+        .alert.error { border-left: 4px solid #ef4444; }
+        .alert.info { border-left: 4px solid #3b82f6; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .panel-content {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .panel-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .top-students {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>11-A SINF</h1>
+                <p>Premium Sinf Albomi</p>
+            </div>
+
+            <div class="role-switch">
+                <button class="role-btn active" id="adminRoleBtn" onclick="setRole('admin')">
+                    <i class="fas fa-crown"></i> Admin
+                </button>
+                <button class="role-btn" id="studentRoleBtn" onclick="setRole('student')">
+                    <i class="fas fa-user-graduate"></i> O'quvchi
+                </button>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email" value="m@gmail.com">
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Parol" value="123456">
+            </div>
+
+            <button class="login-btn" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Kirish
+            </button>
+
+            <div class="login-footer">
+                <p><i class="fas fa-crown" style="color: #ffd700;"></i> <strong>Admin:</strong> m@gmail.com / 123456</p>
+                <p><i class="fas fa-user"></i> <strong>O'quvchi:</strong> istalgan email</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="app-container admin-panel" id="adminPanel">
+        <div class="panel-header">
+            <h2><i class="fas fa-crown"></i> Admin Panel | 11-A Sinf</h2>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Chiqish
+            </button>
+        </div>
+
+        <div class="panel-content">
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalStudents">0</h3>
+                        <p>Jami o'quvchilar</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3 id="excellentCount">0</h3>
+                        <p>A'lochilar</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalEvents">0</h3>
+                        <p>Tadbirlar soni</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-images"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalGallery">0</h3>
+                        <p>Rasmlar soni</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eng faol o'quvchilar -->
+            <h3 class="section-title"><i class="fas fa-trophy"></i> Eng faol o'quvchilar</h3>
+            <div class="top-students" id="topStudents"></div>
+
+            <!-- Action Buttons -->
+            <div class="action-bar">
+                <button class="action-btn btn-primary" onclick="openModal('student')">
+                    <i class="fas fa-user-plus"></i> O'quvchi qo'shish
+                </button>
+                <button class="action-btn btn-success" onclick="openModal('event')">
+                    <i class="fas fa-calendar-plus"></i> Tadbir qo'shish
+                </button>
+                <button class="action-btn btn-purple" onclick="openModal('gallery')">
+                    <i class="fas fa-images"></i> Galereyaga rasm
+                </button>
+                <button class="action-btn btn-danger" onclick="exportData()">
+                    <i class="fas fa-download"></i> Yuklab olish
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="O'quvchi qidirish..." onkeyup="searchStudents()">
+                <select id="filterSelect" onchange="filterStudents()">
+                    <option value="all">Barcha o'quvchilar</option>
+                    <option value="excellent">A'lochilar</option>
+                    <option value="good">Yaxshilar</option>
+                    <option value="satisfactory">Qoniqarlilar</option>
+                </select>
+            </div>
+
+            <!-- Students Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ism</th>
+                            <th>Familiya</th>
+                            <th>Yosh</th>
+                            <th>Tug'ilgan</th>
+                            <th>Jinsi</th>
+                            <th>Baho</th>
+                            <th>Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Events Section -->
+            <h3 class="section-title"><i class="fas fa-calendar-check"></i> Tadbirlar</h3>
+            <div class="events-grid" id="adminEventsGrid"></div>
+
+            <!-- Gallery Section -->
+            <h3 class="section-title"><i class="fas fa-images"></i> Galereya</h3>
+            <div class="gallery-grid" id="adminGallery"></div>
+        </div>
+    </div>
+
+    <!-- Student Panel -->
+    <div class="app-container student-panel" id="studentPanel">
+        <div class="panel-header">
+            <h2><i class="fas fa-images"></i> 11-A Sinf Albomi</h2>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Chiqish
+            </button>
+        </div>
+
+        <div class="panel-content">
+            <!-- Eng faol o'quvchilar -->
+            <h3 class="section-title"><i class="fas fa-trophy"></i> Eng faol o'quvchilar</h3>
+            <div class="top-students" id="studentTopStudents"></div>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <input type="text" id="studentSearch" placeholder="Sinfdoshlarni qidirish..." onkeyup="searchStudentView()">
+                <select id="studentFilter" onchange="filterStudentView()">
+                    <option value="all">Barcha o'quvchilar</option>
+                    <option value="excellent">A'lochilar</option>
+                    <option value="good">Yaxshilar</option>
+                </select>
+            </div>
+
+            <!-- Students Grid -->
+            <div class="student-grid" id="studentGrid"></div>
+
+            <!-- Events Section -->
+            <h3 class="section-title"><i class="fas fa-calendar-check"></i> Tadbirlar</h3>
+            <div class="events-grid" id="studentEventsGrid"></div>
+
+            <!-- Gallery -->
+            <h3 class="section-title"><i class="fas fa-images"></i> Galereya</h3>
+            <div class="gallery-grid" id="studentGallery"></div>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-graduate"></i> O'quvchi ma'lumotlari</h3>
+                <div class="close-modal" onclick="closeModal('student')">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm" onsubmit="saveStudent(event)">
+                    <input type="hidden" id="studentId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ism</label>
+                            <input type="text" id="firstName" placeholder="Alisher" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Familiya</label>
+                            <input type="text" id="lastName" placeholder="Karimov" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Yosh</label>
+                            <input type="number" id="age" placeholder="17" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tug'ilgan sana</label>
+                            <input type="date" id="birthDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jinsi</label>
+                        <select id="gender" required>
+                            <option value="male">O'g'il bola</option>
+                            <option value="female">Qiz bola</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Baho</label>
+                        <select id="grade" required>
+                            <option value="excellent">A'lo</option>
+                            <option value="good">Yaxshi</option>
+                            <option value="satisfactory">Qoniqarli</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Qiziqish</label>
+                        <input type="text" id="hobby" placeholder="Dasturlash, futbol..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Orzu</label>
+                        <input type="text" id="dream" placeholder="Kelajakdagi orzu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Shior</label>
+                        <textarea id="quote" rows="3" placeholder="Shaxsiy shior" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #48bb78, #38a169);">
+                <h3><i class="fas fa-calendar-plus"></i> Tadbir qo'shish</h3>
+                <div class="close-modal" onclick="closeModal('event')">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm" onsubmit="saveEvent(event)">
+                    <div class="form-group">
+                        <label>Tadbir nomi</label>
+                        <input type="text" id="eventName" placeholder="Bitiruv kechasi" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sana</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vaqt</label>
+                            <input type="time" id="eventTime">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Joy</label>
+                        <input type="text" id="eventLocation" placeholder="Maktab, 2-qavat">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tavsif</label>
+                        <textarea id="eventDesc" rows="3" placeholder="Tadbir haqida..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Turi</label>
+                        <select id="eventType">
+                            <option value="holiday">Bayram</option>
+                            <option value="sport">Sport</option>
+                            <option value="study">O'qish</option>
+                            <option value="party">Ziyofat</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Saqlash
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="modal" id="galleryModal">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #a855f7, #9333ea);">
+                <h3><i class="fas fa-images"></i> Galereyaga rasm qo'shish</h3>
+                <div class="close-modal" onclick="closeModal('gallery')">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form id="galleryForm" onsubmit="saveGallery(event)">
+                    <div class="form-group">
+                        <label>Rasm URL</label>
+                        <input type="url" id="galleryImage" placeholder="https://example.com/image.jpg" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sarlavha</label>
+                        <input type="text" id="galleryTitle" placeholder="1-sentyabr" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sana</label>
+                        <input type="date" id="galleryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tavsif</label>
+                        <textarea id="galleryDesc" rows="3" placeholder="Rasm haqida..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-upload"></i> Yuklash
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-circle"></i> O'quvchi ma'lumotlari</h3>
+                <div class="close-modal" onclick="closeModal('view')">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="modal-body" id="viewModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Alert -->
+    <div id="alert" style="display: none;"></div>
+
+    <script>
+        // Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 10 + 5;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Ma'lumotlar
+        let students = JSON.parse(localStorage.getItem('students')) || [
+            {
+                id: 1,
+                firstName: 'Alisher',
+                lastName: 'Karimov',
+                age: 17,
+                gender: 'male',
+                birthDate: '2024-03-15',
+                grade: 'excellent',
+                hobby: 'Dasturlash',
+                dream: 'Dasturchi bo\'lish',
+                quote: 'Bilim - kuch'
+            },
+            {
+                id: 2,
+                firstName: 'Madina',
+                lastName: 'Rustamova',
+                age: 17,
+                gender: 'female',
+                birthDate: '2024-03-20',
+                grade: 'excellent',
+                hobby: 'Rasm',
+                dream: 'Rassom bo\'lish',
+                quote: 'San\'at - hayot'
+            },
+            {
+                id: 3,
+                firstName: 'Jahongir',
+                lastName: 'Abdullayev',
+                age: 17,
+                gender: 'male',
+                birthDate: '2024-05-10',
+                grade: 'good',
+                hobby: 'Futbol',
+                dream: 'Futbolchi bo\'lish',
+                quote: 'Sport - sog\'lik'
+            }
+        ];
+
+        let events = JSON.parse(localStorage.getItem('events')) || [
+            {
+                id: 1,
+                name: 'Bitiruv kechasi',
+                date: '2024-05-25',
+                time: '18:00',
+                location: 'Maktab',
+                desc: '11-A sinf bitiruv kechasi',
+                type: 'party'
+            },
+            {
+                id: 2,
+                name: 'Navro\'z bayrami',
+                date: '2024-03-21',
+                time: '12:00',
+                location: 'Maktab hovlisi',
+                desc: 'Navro\'z bayrami',
+                type: 'holiday'
+            }
+        ];
+
+        let gallery = JSON.parse(localStorage.getItem('gallery')) || [
+            {
+                id: 1,
+                image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=400&fit=crop',
+                title: '1-sentyabr',
+                date: '2023-09-01',
+                desc: 'Bilimlar kuni'
+            },
+            {
+                id: 2,
+                image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&h=400&fit=crop',
+                title: 'Bitiruv',
+                date: '2024-05-25',
+                desc: 'Bitiruv kechasi'
+            }
+        ];
+
+        let currentRole = 'admin';
+
+        // Sahifa yuklanganda
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            updateStats();
+            renderAdminTable();
+            renderStudentGrid();
+            renderTopStudents();
+            renderEvents();
+            renderGallery();
+        });
+
+        function setRole(role) {
+            currentRole = role;
+            document.getElementById('adminRoleBtn').classList.remove('active');
+            document.getElementById('studentRoleBtn').classList.remove('active');
+            
+            if (role === 'admin') {
+                document.getElementById('adminRoleBtn').classList.add('active');
+                document.getElementById('email').value = 'm@gmail.com';
+                document.getElementById('password').value = '123456';
+            } else {
+                document.getElementById('studentRoleBtn').classList.add('active');
+                document.getElementById('email').value = '';
+                document.getElementById('password').value = '';
+            }
+        }
+
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (currentRole === 'admin') {
+                if (email === 'm@gmail.com' && password === '123456') {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('adminPanel').classList.add('active');
+                    showAlert('Xush kelibsiz, Admin!', 'success');
+                } else {
+                    showAlert('Email yoki parol xato! Admin: m@gmail.com / 123456', 'error');
+                }
+            } else {
+                if (email) {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('studentPanel').classList.add('active');
+                    showAlert('Xush kelibsiz!', 'success');
+                } else {
+                    showAlert('Email kiriting', 'error');
+                }
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('studentPanel').classList.remove('active');
+            showAlert('Tizimdan chiqildi', 'info');
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.style.display = 'flex';
+            alert.className = `alert ${type}`;
+            alert.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i> ${message}`;
+            setTimeout(() => alert.style.display = 'none', 3000);
+        }
+
+        function openModal(type) {
+            document.getElementById(type + 'Modal').classList.add('active');
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').classList.remove('active');
+        }
+
+        function updateStats() {
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('excellentCount').textContent = students.filter(s => s.grade === 'excellent').length;
+            document.getElementById('totalEvents').textContent = events.length;
+            document.getElementById('totalGallery').textContent = gallery.length;
+        }
+
+        function renderTopStudents() {
+            // A'lochilarni topish
+            const excellentStudents = students.filter(s => s.grade === 'excellent').slice(0, 3);
+            
+            const adminTop = document.getElementById('topStudents');
+            const studentTop = document.getElementById('studentTopStudents');
+
+            const topHtml = excellentStudents.map((s, index) => {
+                const initials = s.firstName.charAt(0) + s.lastName.charAt(0);
+                return `
+                <div class="top-student-card">
+                    <div class="top-student-icon">
+                        ${initials}
+                    </div>
+                    <div class="top-student-info">
+                        <h4>${s.firstName} ${s.lastName}</h4>
+                        <p>A'lochi</p>
+                    </div>
+                    <div class="rank">#${index + 1}</div>
+                </div>
+            `}).join('');
+
+            if (adminTop) adminTop.innerHTML = topHtml || 'A\'lochilar yo\'q';
+            if (studentTop) studentTop.innerHTML = topHtml || 'A\'lochilar yo\'q';
+        }
+
+        function renderAdminTable(filter = 'all', search = '') {
+            let filtered = [...students];
+            
+            if (filter !== 'all') filtered = filtered.filter(s => s.grade === filter);
+            if (search) filtered = filtered.filter(s => 
+                s.firstName.toLowerCase().includes(search.toLowerCase()) ||
+                s.lastName.toLowerCase().includes(search.toLowerCase())
+            );
+
+            const tbody = document.getElementById('tableBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = filtered.map(s => {
+                const birthDate = new Date(s.birthDate).toLocaleDateString('uz-UZ');
+                const genderText = s.gender === 'male' ? 'O\'g\'il' : 'Qiz';
+                return `
+                <tr>
+                    <td>${s.firstName}</td>
+                    <td>${s.lastName}</td>
+                    <td>${s.age}</td>
+                    <td>${birthDate}</td>
+                    <td>${genderText}</td>
+                    <td>
+                        <span style="padding: 5px 12px; background: ${s.grade === 'excellent' ? '#48bb78' : s.grade === 'good' ? '#fbbf24' : '#ef4444'}; border-radius: 20px;">
+                            ${s.grade === 'excellent' ? 'A\'lo' : s.grade === 'good' ? 'Yaxshi' : 'Qoniqarli'}
+                        </span>
+                    </td>
+                    <td class="action-icons">
+                        <i class="fas fa-eye" onclick="viewStudent(${s.id})" title="Ko'rish"></i>
+                        <i class="fas fa-edit" onclick="editStudent(${s.id})" title="Tahrirlash"></i>
+                        <i class="fas fa-trash" onclick="deleteStudent(${s.id})" title="O'chirish"></i>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        function renderStudentGrid(filter = 'all', search = '') {
+            let filtered = [...students];
+            
+            if (filter !== 'all') filtered = filtered.filter(s => s.grade === filter);
+            if (search) filtered = filtered.filter(s => 
+                s.firstName.toLowerCase().includes(search.toLowerCase()) ||
+                s.lastName.toLowerCase().includes(search.toLowerCase())
+            );
+
+            const grid = document.getElementById('studentGrid');
+            if (!grid) return;
+
+            grid.innerHTML = filtered.map(s => {
+                const initials = s.firstName.charAt(0) + s.lastName.charAt(0);
+                const genderIcon = s.gender === 'male' ? 'mars' : 'venus';
+                return `
+                <div class="student-card" onclick="viewStudent(${s.id})">
+                    <div class="student-icon-container">
+                        <div class="student-icon">
+                            ${initials}
+                        </div>
+                        <div class="student-overlay">
+                            <span style="background: #ffd700; color: #333; padding: 8px 15px; border-radius: 20px;">Batafsil</span>
+                        </div>
+                    </div>
+                    <div class="student-card-info">
+                        <h3>${s.firstName} ${s.lastName}</h3>
+                        <p><i class="fas fa-${genderIcon}"></i> ${s.gender === 'male' ? 'O\'g\'il bola' : 'Qiz bola'}</p>
+                        <p><i class="fas fa-graduation-cap"></i> ${s.grade === 'excellent' ? 'A\'lo' : 'Yaxshi'}</p>
+                        <p><i class="fas fa-cake-candles"></i> ${new Date(s.birthDate).toLocaleDateString('uz-UZ')}</p>
+                        <p><i class="fas fa-heart"></i> ${s.hobby}</p>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function renderEvents() {
+            const adminGrid = document.getElementById('adminEventsGrid');
+            const studentGrid = document.getElementById('studentEventsGrid');
+
+            const sortedEvents = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            const eventsHtml = sortedEvents.map(e => `
+                <div class="event-item">
+                    <div class="event-date">${new Date(e.date).toLocaleDateString('uz-UZ')}</div>
+                    <div class="event-title">${e.name}</div>
+                    <div class="event-desc">${e.desc}</div>
+                    ${e.location ? `<div><i class="fas fa-map-marker-alt"></i> ${e.location}</div>` : ''}
+                    ${e.time ? `<div><i class="fas fa-clock"></i> ${e.time}</div>` : ''}
+                    <span class="event-type">${e.type === 'holiday' ? '🎉 Bayram' : e.type === 'sport' ? '⚽ Sport' : '📅 Tadbir'}</span>
+                    ${currentRole === 'admin' ? `
+                        <div class="admin-only">
+                            <i class="fas fa-trash" onclick="deleteEvent(${e.id})" title="O'chirish"></i>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            if (adminGrid) adminGrid.innerHTML = eventsHtml || 'Tadbirlar yo\'q';
+            if (studentGrid) studentGrid.innerHTML = eventsHtml || 'Tadbirlar yo\'q';
+        }
+
+        function renderGallery() {
+            const adminGallery = document.getElementById('adminGallery');
+            const studentGallery = document.getElementById('studentGallery');
+
+            const galleryHtml = gallery.map(g => `
+                <div class="gallery-item" onclick="viewGalleryItem(${g.id})">
+                    <img src="${g.image}" alt="${g.title}">
+                    <div class="info">
+                        <h4>${g.title}</h4>
+                        <small>${new Date(g.date).toLocaleDateString('uz-UZ')}</small>
+                    </div>
+                    ${currentRole === 'admin' ? `
+                        <div class="admin-only">
+                            <i class="fas fa-trash" onclick="deleteGalleryItem(${g.id}, event)" title="O'chirish"></i>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            if (adminGallery) adminGallery.innerHTML = galleryHtml || 'Rasmlar yo\'q';
+            if (studentGallery) studentGallery.innerHTML = galleryHtml || 'Rasmlar yo\'q';
+        }
+
+        function searchStudents() {
+            renderAdminTable(
+                document.getElementById('filterSelect').value,
+                document.getElementById('searchInput').value
+            );
+        }
+
+        function filterStudents() {
+            renderAdminTable(
+                document.getElementById('filterSelect').value,
+                document.getElementById('searchInput').value
+            );
+        }
+
+        function searchStudentView() {
+            renderStudentGrid(
+                document.getElementById('studentFilter').value,
+                document.getElementById('studentSearch').value
+            );
+        }
+
+        function filterStudentView() {
+            renderStudentGrid(
+                document.getElementById('studentFilter').value,
+                document.getElementById('studentSearch').value
+            );
+        }
+
+        function saveStudent(e) {
+            e.preventDefault();
+
+            const student = {
+                id: document.getElementById('studentId').value || Date.now(),
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                birthDate: document.getElementById('birthDate').value,
+                grade: document.getElementById('grade').value,
+                hobby: document.getElementById('hobby').value,
+                dream: document.getElementById('dream').value,
+                quote: document.getElementById('quote').value
+            };
+
+            if (document.getElementById('studentId').value) {
+                const index = students.findIndex(s => s.id == student.id);
+                students[index] = student;
+                showAlert('O\'quvchi yangilandi', 'success');
+            } else {
+                students.push(student);
+                showAlert('O\'quvchi qo\'shildi', 'success');
+            }
+
+            localStorage.setItem('students', JSON.stringify(students));
+            updateStats();
+            renderAdminTable();
+            renderStudentGrid();
+            renderTopStudents();
+            closeModal('student');
+        }
+
+        function saveEvent(e) {
+            e.preventDefault();
+
+            const event = {
+                id: Date.now(),
+                name: document.getElementById('eventName').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                location: document.getElementById('eventLocation').value,
+                desc: document.getElementById('eventDesc').value,
+                type: document.getElementById('eventType').value
+            };
+
+            events.push(event);
+            localStorage.setItem('events', JSON.stringify(events));
+            renderEvents();
+            updateStats();
+            closeModal('event');
+            showAlert('Tadbir qo\'shildi', 'success');
+        }
+
+        function saveGallery(e) {
+            e.preventDefault();
+
+            const item = {
+                id: Date.now(),
+                image: document.getElementById('galleryImage').value,
+                title: document.getElementById('galleryTitle').value,
+                date: document.getElementById('galleryDate').value,
+                desc: document.getElementById('galleryDesc').value
+            };
+
+            gallery.push(item);
+            localStorage.setItem('gallery', JSON.stringify(gallery));
+            renderGallery();
+            updateStats();
+            closeModal('gallery');
+            showAlert('Rasm qo\'shildi', 'success');
+        }
+
+        function deleteEvent(id) {
+            if (confirm('Bu tadbirni o\'chirishni xohlaysizmi?')) {
+                events = events.filter(e => e.id !== id);
+                localStorage.setItem('events', JSON.stringify(events));
+                renderEvents();
+                updateStats();
+                showAlert('Tadbir o\'chirildi', 'success');
+            }
+        }
+
+        function deleteGalleryItem(id, event) {
+            event.stopPropagation();
+            if (confirm('Bu rasmni o\'chirishni xohlaysizmi?')) {
+                gallery = gallery.filter(g => g.id !== id);
+                localStorage.setItem('gallery', JSON.stringify(gallery));
+                renderGallery();
+                updateStats();
+                showAlert('Rasm o\'chirildi', 'success');
+            }
+        }
+
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (student) {
+                document.getElementById('studentId').value = student.id;
+                document.getElementById('firstName').value = student.firstName;
+                document.getElementById('lastName').value = student.lastName;
+                document.getElementById('age').value = student.age;
+                document.getElementById('gender').value = student.gender;
+                document.getElementById('birthDate').value = student.birthDate;
+                document.getElementById('grade').value = student.grade;
+                document.getElementById('hobby').value = student.hobby;
+                document.getElementById('dream').value = student.dream;
+                document.getElementById('quote').value = student.quote;
+                document.getElementById('studentModal').classList.add('active');
+            }
+        }
+
+        function viewStudent(id) {
+            const s = students.find(s => s.id === id);
+            if (s) {
+                const content = document.getElementById('viewModalContent');
+                const genderIcon = s.gender === 'male' ? 'mars' : 'venus';
+                const genderText = s.gender === 'male' ? 'O\'g\'il bola' : 'Qiz bola';
+                const gradeText = s.grade === 'excellent' ? 'A\'lo' : s.grade === 'good' ? 'Yaxshi' : 'Qoniqarli';
+                const gradeColor = s.grade === 'excellent' ? '#48bb78' : s.grade === 'good' ? '#fbbf24' : '#ef4444';
+                
+                content.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border: 4px solid #ffd700;">
+                            <span style="font-size: 3em; color: white; font-weight: 600;">${s.firstName.charAt(0)}${s.lastName.charAt(0)}</span>
+                        </div>
+                        <h2 style="margin-bottom: 20px;">${s.firstName} ${s.lastName}</h2>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; background: #f9f9f9; padding: 25px; border-radius: 15px;">
+                            <div><i class="fas fa-calendar" style="color: #667eea; width: 25px;"></i> <strong>Yosh:</strong> ${s.age}</div>
+                            <div><i class="fas fa-${genderIcon}" style="color: #667eea; width: 25px;"></i> <strong>Jinsi:</strong> ${genderText}</div>
+                            <div><i class="fas fa-cake-candles" style="color: #667eea; width: 25px;"></i> <strong>Tug'ilgan:</strong> ${new Date(s.birthDate).toLocaleDateString('uz-UZ')}</div>
+                            <div><i class="fas fa-graduation-cap" style="color: #667eea; width: 25px;"></i> <strong>Baho:</strong> <span style="color: ${gradeColor};">${gradeText}</span></div>
+                            <div><i class="fas fa-heart" style="color: #667eea; width: 25px;"></i> <strong>Qiziqish:</strong> ${s.hobby}</div>
+                            <div><i class="fas fa-rocket" style="color: #667eea; width: 25px;"></i> <strong>Orzu:</strong> ${s.dream}</div>
+                            <div style="grid-column: 1/-1; background: #e8edff; padding: 20px; border-radius: 10px; font-style: italic; margin-top: 10px;">
+                                <i class="fas fa-quote-left" style="color: #667eea; margin-right: 10px;"></i> ${s.quote}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('viewModal').classList.add('active');
+            }
+        }
+
+        function deleteStudent(id) {
+            if (confirm('Bu o\'quvchini o\'chirishni xohlaysizmi?')) {
+                students = students.filter(s => s.id !== id);
+                localStorage.setItem('students', JSON.stringify(students));
+                updateStats();
+                renderAdminTable();
+                renderStudentGrid();
+                renderTopStudents();
+                showAlert('O\'quvchi o\'chirildi', 'success');
+            }
+        }
+
+        function exportData() {
+            const data = { students, events, gallery };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sinf_albomi_data.json';
+            a.click();
+            showAlert('Ma\'lumotlar yuklab olindi', 'success');
+        }
+
+        function viewGalleryItem(id) {
+            const item = gallery.find(g => g.id === id);
+            if (item) {
+                showAlert(item.desc || item.title, 'info');
+            }
+        }
+    </script>
+</body>
+</html>

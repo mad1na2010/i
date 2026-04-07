@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Dars Jadvali - Dinamik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .auth-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .auth-tab i {
+            font-size: 1.2rem;
+        }
+
+        .auth-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .auth-tab:hover:not(.active) {
+            background-color: #e9ecef;
+        }
+
+        .auth-form {
+            display: block;
+        }
+
+        .auth-form.hidden {
+            display: none;
+        }
+
+        .timetable-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-logout {
+            background-color: var(--danger-color);
+            width: auto;
+            padding: 10px 20px;
+            margin-top: 20px;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+        }
+
+        .user-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .user-class {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .class-change-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .class-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .class-option {
+            padding: 12px 25px;
+            background-color: #f0f4ff;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .class-option:hover {
+            background-color: #e1e8ff;
+        }
+
+        .class-option.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .timetable-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .timetable thead {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .timetable th {
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .timetable td {
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            transition: all 0.2s;
+        }
+
+        .timetable tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .timetable td:first-child {
+            font-weight: 600;
+            background-color: #f8f9fa;
+        }
+
+        .subject {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .teacher {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .room {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .break {
+            background-color: #f0f8ff !important;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .updating {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .updating::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .auth-section, .timetable-section {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .class-selector {
+                justify-content: center;
+            }
+            
+            .class-option {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(67, 97, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.info {
+            background-color: var(--primary-color);
+        }
+        
+        .notification.warning {
+            background-color: var(--warning-color);
+        }
+        
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+        
+        .demo-accounts {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            color: #666;
+            border: 1px dashed var(--primary-color);
+        }
+        
+        .demo-accounts p {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .demo-accounts ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .demo-accounts li {
+            margin-bottom: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Maktab Dars Jadvali</h1>
+            </div>
+            <p class="subtitle">O'quvchilar uchun qulay va zamonaviy dars jadvali tizimi. Ro'yxatdan o'ting yoki kiring va o'z sinfingizning dars jadvalini ko'ring. Sinf o'zgarganda dars jadvali avtomatik yangilanadi.</p>
+        </header>
+        
+        <main class="app-container">
+            <!-- Ro'yxatdan o'tish/Kirish qismi -->
+            <section id="authSection" class="auth-section fade-in">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="registerTab">
+                        <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                    </div>
+                    <div class="auth-tab" id="loginTab">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </div>
+                </div>
+                
+                <!-- Ro'yxatdan o'tish formasi -->
+                <div id="registerForm" class="auth-form">
+                    <h2 class="section-title"><i class="fas fa-user-plus"></i> Ro'yxatdan o'tish</h2>
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label for="fullName"><i class="fas fa-user"></i> To'liq ismingiz</label>
+                            <input type="text" id="fullName" placeholder="Familiya Ism Sharifingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail"><i class="fas fa-envelope"></i> Elektron pochta</label>
+                            <input type="email" id="registerEmail" placeholder="example@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword"><i class="fas fa-lock"></i> Parol</label>
+                            <input type="password" id="registerPassword" placeholder="Kamida 6 ta belgi" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="class"><i class="fas fa-graduation-cap"></i> Sinfingizni tanlang</label>
+                            <select id="class" required>
+                                <option value="">Sinfni tanlang</option>
+                                <option value="5-A">5-A sinf</option>
+                                <option value="5-B">5-B sinf</option>
+                                <option value="6-A">6-A sinf</option>
+                                <option value="6-B">6-B sinf</option>
+                                <option value="7-A">7-A sinf</option>
+                                <option value="7-B">7-B sinf</option>
+                                <option value="8-A">8-A sinf</option>
+                                <option value="8-B">8-B sinf</option>
+                                <option value="9-A">9-A sinf</option>
+                                <option value="9-B">9-B sinf</option>
+                                <option value="10-A">10-A sinf</option>
+                                <option value="10-B">10-B sinf</option>
+                                <option value="11-A">11-A sinf</option>
+                                <option value="11-B">11-B sinf</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn pulse">Ro'yxatdan o'tish</button>
+                    </form>
+                </div>
+                
+                <!-- Kirish formasi -->
+                <div id="loginForm" class="auth-form hidden">
+                    <h2 class="section-title"><i class="fas fa-sign-in-alt"></i> Kirish</h2>
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail"><i class="fas fa-envelope"></i> Elektron pochta</label>
+                            <input type="email" id="loginEmail" placeholder="example@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword"><i class="fas fa-lock"></i> Parol</label>
+                            <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required>
+                        </div>
+                        <button type="submit" class="btn pulse">Kirish</button>
+                    </form>
+                    
+                    <!-- Demo hisoblar -->
+                    <div class="demo-accounts">
+                        <p><i class="fas fa-info-circle"></i> Sinov uchun hisoblar:</p>
+                        <ul>
+                            <li><strong>Email:</strong> ali@example.com | <strong>Parol:</strong> 123456</li>
+                            <li><strong>Email:</strong> vali@example.com | <strong>Parol:</strong> 123456</li>
+                            <li><strong>Email:</strong> madina@example.com | <strong>Parol:</strong> 123456</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dars jadvali qismi (dastlab yashirin) -->
+            <section id="timetableSection" class="timetable-section hidden">
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="avatar" id="userAvatar">A</div>
+                        <div>
+                            <div class="user-name" id="userName">Ali Valiyev</div>
+                            <div class="user-class" id="userClass">10-A sinf</div>
+                            <div class="class-change-info" id="classChangeInfo">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Sinf o'zgartirish uchun quyidagilardan birini tanlang</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-logout"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+                </div>
+                
+                <h2 class="section-title"><i class="fas fa-calendar-week"></i> Dars Jadvali</h2>
+                
+                <!-- Sinf tanlovi -->
+                <div class="class-selector" id="classSelector">
+                    <!-- Sinf variantlari JavaScript orqali qo'shiladi -->
+                </div>
+                
+                <!-- Jadval -->
+                <div class="timetable-container">
+                    <table class="timetable" id="timetable">
+                        <thead>
+                            <tr>
+                                <th>Vaqt</th>
+                                <th>Dushanba</th>
+                                <th>Seshanba</th>
+                                <th>Chorshanba</th>
+                                <th>Payshanba</th>
+                                <th>Juma</th>
+                                <th>Shanba</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetableBody">
+                            <!-- Dars jadvali JavaScript orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Jadval ma'lumotlari -->
+                <div style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: var(--border-radius);">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 10px;"><i class="fas fa-info-circle"></i> Jadval haqida ma'lumot:</h3>
+                    <div id="timetableInfo">
+                        <!-- Jadval ma'lumotlari JavaScript orqali to'ldiriladi -->
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer style="text-align: center; margin-top: 40px; color: #666; font-size: 0.9rem; padding: 20px;">
+            <p>© 2023 Maktab Dars Jadvali Tizimi. Sinf o'zgarishi bilan dars jadvali avtomatik yangilanadi.</p>
+        </footer>
+    </div>
+    
+    <!-- Bildirishnomalar -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Har bir sinf uchun dars jadvali ma'lumotlari
+        const timetableData = {
+            "5-A": {
+                days: {
+                    monday: [
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "211" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "211" },
+                        { subject: "Tabiiy fan", teacher: "Dilnoza Ismoilova", room: "Lab 3" },
+                        { subject: "Tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" },
+                        { subject: "Ingliz tili", teacher: "Malika Qodirova", room: "212" },
+                        { subject: "Tasviriy san'at", teacher: "Feruza Yusupova", room: "211" }
+                    ],
+                    tuesday: [
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "211" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "211" },
+                        { subject: "Tarix", teacher: "Ozodbek Nazarov", room: "211" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "211" },
+                        { subject: "Informatika", teacher: "Akbar Aliqulov", room: "Kompyuter xona" },
+                        { subject: "Musiqa", teacher: "Gulnora Shodiyeva", room: "Musiqa xonasi" }
+                    ],
+                    wednesday: [
+                        { subject: "Ingliz tili", teacher: "Malika Qodirova", room: "212" },
+                        { subject: "Tabiiy fan", teacher: "Dilnoza Ismoilova", room: "Lab 3" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "211" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "211" },
+                        { subject: "Texnologiya", teacher: "Rustam Jo'rayev", room: "Texnologiya xonasi" },
+                        { subject: "Jismoniy tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" }
+                    ],
+                    thursday: [
+                        { subject: "Tarix", teacher: "Ozodbek Nazarov", room: "211" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "211" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "211" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "211" },
+                        { subject: "Informatika", teacher: "Akbar Aliqulov", room: "Kompyuter xona" },
+                        { subject: "Tasviriy san'at", teacher: "Feruza Yusupova", room: "211" }
+                    ],
+                    friday: [
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "211" },
+                        { subject: "Ingliz tili", teacher: "Malika Qodirova", room: "212" },
+                        { subject: "Tabiiy fan", teacher: "Dilnoza Ismoilova", room: "Lab 3" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "211" },
+                        { subject: "Tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" },
+                        { subject: "Musiqa", teacher: "Gulnora Shodiyeva", room: "Musiqa xonasi" }
+                    ],
+                    saturday: [
+                        { subject: "Jismoniy tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" },
+                        { subject: "Texnologiya", teacher: "Rustam Jo'rayev", room: "Texnologiya xonasi" },
+                        { subject: "Tarix", teacher: "Ozodbek Nazarov", room: "211" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "211" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "211" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "211" }
+                    ]
+                },
+                info: "5-A sinf - Boshlang'ich sinf. Darslar asosan asosiy fanlarga qaratilgan."
+            },
+            "5-B": {
+                days: {
+                    monday: [
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "212" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "212" },
+                        { subject: "Tabiiy fan", teacher: "Dilnoza Ismoilova", room: "Lab 3" },
+                        { subject: "Ingliz tili", teacher: "Malika Qodirova", room: "213" },
+                        { subject: "Tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" },
+                        { subject: "Tasviriy san'at", teacher: "Feruza Yusupova", room: "212" }
+                    ],
+                    tuesday: [
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "212" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "212" },
+                        { subject: "Tarix", teacher: "Ozodbek Nazarov", room: "212" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "212" },
+                        { subject: "Musiqa", teacher: "Gulnora Shodiyeva", room: "Musiqa xonasi" },
+                        { subject: "Informatika", teacher: "Akbar Aliqulov", room: "Kompyuter xona" }
+                    ],
+                    wednesday: [
+                        { subject: "Tabiiy fan", teacher: "Dilnoza Ismoilova", room: "Lab 3" },
+                        { subject: "Ingliz tili", teacher: "Malika Qodirova", room: "213" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "212" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "212" },
+                        { subject: "Jismoniy tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" },
+                        { subject: "Texnologiya", teacher: "Rustam Jo'rayev", room: "Texnologiya xonasi" }
+                    ],
+                    thursday: [
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "212" },
+                        { subject: "Tarix", teacher: "Ozodbek Nazarov", room: "212" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "212" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "212" },
+                        { subject: "Tasviriy san'at", teacher: "Feruza Yusupova", room: "212" },
+                        { subject: "Informatika", teacher: "Akbar Aliqulov", room: "Kompyuter xona" }
+                    ],
+                    friday: [
+                        { subject: "Ingliz tili", teacher: "Malika Qodirova", room: "213" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "212" },
+                        { subject: "Tabiiy fan", teacher: "Dilnoza Ismoilova", room: "Lab 3" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "212" },
+                        { subject: "Musiqa", teacher: "Gulnora Shodiyeva", room: "Musiqa xonasi" },
+                        { subject: "Tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" }
+                    ],
+                    saturday: [
+                        { subject: "Jismoniy tarbiya", teacher: "Baxrom Olimov", room: "Sport zal" },
+                        { subject: "Texnologiya", teacher: "Rustam Jo'rayev", room: "Texnologiya xonasi" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "212" },
+                        { subject: "Tarix", teacher: "Ozodbek Nazarov", room: "212" },
+                        { subject: "Matematika", teacher: "Sanobar Karimova", room: "212" },
+                        { subject: "Ona tili", teacher: "Xolida Rasulova", room: "212" }
+                    ]
+                },
+                info: "5-B sinf - Boshlang'ich sinf. Dars jadvali 5-A sinfidan biroz farq qiladi."
+            },
+            "10-A": {
+                days: {
+                    monday: [
+                        { subject: "Algebra", teacher: "Ravshan Nosirov", room: "305" },
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Biologiya", teacher: "Zarina Qodirova", room: "305" },
+                        { subject: "Ingliz tili", teacher: "Nigora Sharipova", room: "306" },
+                        { subject: "Ona tili", teacher: "Maftuna Rasulova", room: "305" }
+                    ],
+                    tuesday: [
+                        { subject: "Geometriya", teacher: "Ravshan Nosirov", room: "305" },
+                        { subject: "Informatika", teacher: "Akmal Xolmirzayev", room: "Kompyuter xona" },
+                        { subject: "Tarix", teacher: "Sherzod Abdullayev", room: "305" },
+                        { subject: "Jahon adabiyoti", teacher: "Maftuna Rasulova", room: "305" },
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Chaqiriqqa tayyorgarlik", teacher: "Malika Qodirova", room: "306" }
+                    ],
+                    wednesday: [
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Algebra", teacher: "Ravshan Nosirov", room: "305" },
+                        { subject: "Biologiya", teacher: "Zarina Qodirova", room: "305" },
+                        { subject: "Ingliz tili", teacher: "Nigora Sharipova", room: "306" },
+                        { subject: "Jismoniy tarbiya", teacher: "Javlon Usmonov", room: "Sport zal" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "305" }
+                    ],
+                    thursday: [
+                        { subject: "Ona tili", teacher: "Maftuna Rasulova", room: "305" },
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Geometriya", teacher: "Ravshan Nosirov", room: "305" },
+                        { subject: "Tarix", teacher: "Sherzod Abdullayev", room: "305" },
+                        { subject: "Informatika", teacher: "Akmal Xolmirzayev", room: "Kompyuter xona" },
+                        { subject: "Texnologiya", teacher: "Rustam Jo'rayev", room: "Texnologiya xonasi" }
+                    ],
+                    friday: [
+                        { subject: "Ingliz tili", teacher: "Nigora Sharipova", room: "306" },
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Biologiya", teacher: "Zarina Qodirova", room: "305" },
+                        { subject: "Algebra", teacher: "Ravshan Nosirov", room: "305" },
+                        { subject: "Jahon adabiyoti", teacher: "Maftuna Rasulova", room: "305" },
+                        { subject: "Chaqiriqqa tayyorgarlik", teacher: "Malika Qodirova", room: "306" }
+                    ],
+                    saturday: [
+                        { subject: "Jismoniy tarbiya", teacher: "Javlon Usmonov", room: "Sport zal" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "305" },
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Ona tili", teacher: "Maftuna Rasulova", room: "305" },
+                        { subject: "Tarix", teacher: "Sherzod Abdullayev", room: "305" },
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" }
+                    ]
+                },
+                info: "10-A sinf - O'rta sinf. Aniq va tabiiy fanlarga alohida e'tibor beriladi. Chaqiriqqa tayyorgarlik darslari mavjud."
+            },
+            "10-B": {
+                days: {
+                    monday: [
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Algebra", teacher: "Ravshan Nosirov", room: "306" },
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Ingliz tili", teacher: "Nigora Sharipova", room: "307" },
+                        { subject: "Biologiya", teacher: "Zarina Qodirova", room: "306" },
+                        { subject: "Ona tili", teacher: "Maftuna Rasulova", room: "306" }
+                    ],
+                    tuesday: [
+                        { subject: "Informatika", teacher: "Akmal Xolmirzayev", room: "Kompyuter xona" },
+                        { subject: "Geometriya", teacher: "Ravshan Nosirov", room: "306" },
+                        { subject: "Tarix", teacher: "Sherzod Abdullayev", room: "306" },
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Jahon adabiyoti", teacher: "Maftuna Rasulova", room: "306" },
+                        { subject: "Chaqiriqqa tayyorgarlik", teacher: "Malika Qodirova", room: "307" }
+                    ],
+                    wednesday: [
+                        { subject: "Algebra", teacher: "Ravshan Nosirov", room: "306" },
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Biologiya", teacher: "Zarina Qodirova", room: "306" },
+                        { subject: "Ingliz tili", teacher: "Nigora Sharipova", room: "307" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "306" },
+                        { subject: "Jismoniy tarbiya", teacher: "Javlon Usmonov", room: "Sport zal" }
+                    ],
+                    thursday: [
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Ona tili", teacher: "Maftuna Rasulova", room: "306" },
+                        { subject: "Geometriya", teacher: "Ravshan Nosirov", room: "306" },
+                        { subject: "Tarix", teacher: "Sherzod Abdullayev", room: "306" },
+                        { subject: "Texnologiya", teacher: "Rustam Jo'rayev", room: "Texnologiya xonasi" },
+                        { subject: "Informatika", teacher: "Akmal Xolmirzayev", room: "Kompyuter xona" }
+                    ],
+                    friday: [
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Ingliz tili", teacher: "Nigora Sharipova", room: "307" },
+                        { subject: "Biologiya", teacher: "Zarina Qodirova", room: "306" },
+                        { subject: "Algebra", teacher: "Ravshan Nosirov", room: "306" },
+                        { subject: "Chaqiriqqa tayyorgarlik", teacher: "Malika Qodirova", room: "307" },
+                        { subject: "Jahon adabiyoti", teacher: "Maftuna Rasulova", room: "306" }
+                    ],
+                    saturday: [
+                        { subject: "Jismoniy tarbiya", teacher: "Javlon Usmonov", room: "Sport zal" },
+                        { subject: "Geografiya", teacher: "Lobar Xamidova", room: "306" },
+                        { subject: "Ona tili", teacher: "Maftuna Rasulova", room: "306" },
+                        { subject: "Fizika", teacher: "Farxod Toshmatov", room: "Lab 1" },
+                        { subject: "Kimyo", teacher: "Dilafruz Axmedova", room: "Lab 2" },
+                        { subject: "Tarix", teacher: "Sherzod Abdullayev", room: "306" }
+                    ]
+                },
+                info: "10-B sinf - O'rta sinf. 10-A sinfiga nisbatan dars jadvalida farqlar mavjud."
+            }
+        };
+
+        // Qolgan sinflar uchun avtomatik ma'lumot yaratish
+        const allClasses = [
+            "5-A", "5-B", "6-A", "6-B", "7-A", "7-B", 
+            "8-A", "8-B", "9-A", "9-B", "10-A", "10-B", 
+            "11-A", "11-B"
+        ];
+
+        // 6-11 sinflar uchun avtomatik ma'lumot yaratish
+        allClasses.forEach(className => {
+            if (!timetableData[className]) {
+                const grade = parseInt(className.split('-')[0]);
+                let baseData;
+                
+                if (grade <= 7) {
+                    baseData = timetableData["5-A"];
+                } else {
+                    baseData = timetableData["10-A"];
+                }
+                
+                timetableData[className] = {
+                    days: JSON.parse(JSON.stringify(baseData.days)),
+                    info: `${className} sinf - ${grade <= 7 ? 'Boshlang\'ich' : 'O\'rta'} sinf. Dars jadvali ${grade <= 7 ? '5-A' : '10-A'} sinfiga o'xshash.`
+                };
+                
+                const roomChange = Math.floor(Math.random() * 100) + 200;
+                Object.keys(timetableData[className].days).forEach(day => {
+                    timetableData[className].days[day].forEach(lesson => {
+                        if (lesson.room && lesson.room.match(/\d+/)) {
+                            const roomNum = parseInt(lesson.room.match(/\d+/)[0]);
+                            lesson.room = lesson.room.replace(roomNum, roomNum + grade - (grade <= 7 ? 5 : 10));
+                        }
+                    });
+                });
+            }
+        });
+
+        // Foydalanuvchilar ma'lumotlar bazasi (localStorage)
+        let users = JSON.parse(localStorage.getItem('users')) || [
+            // Demo hisoblar
+            { fullName: "Ali Valiyev", email: "ali@example.com", password: "123456", class: "10-A" },
+            { fullName: "Vali Aliyev", email: "vali@example.com", password: "123456", class: "9-B" },
+            { fullName: "Madina Komilova", email: "madina@example.com", password: "123456", class: "11-A" }
+        ];
+
+        // Bildirishnomalar
+        function showNotification(message, type = "info") {
+            const notification = document.getElementById("notification");
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add("show");
+            
+            setTimeout(() => {
+                notification.classList.remove("show");
+            }, 3000);
+        }
+
+        // Dasturni boshlash
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementlarni olish
+            const authSection = document.getElementById('authSection');
+            const timetableSection = document.getElementById('timetableSection');
+            const registerTab = document.getElementById('registerTab');
+            const loginTab = document.getElementById('loginTab');
+            const registerForm = document.getElementById('registerForm');
+            const loginForm = document.getElementById('loginForm');
+            const registerFormElement = document.getElementById('registerFormElement');
+            const loginFormElement = document.getElementById('loginFormElement');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const classSelector = document.getElementById('classSelector');
+            const timetableBody = document.getElementById('timetableBody');
+            const timetableInfo = document.getElementById('timetableInfo');
+            
+            // Foydalanuvchi ma'lumotlari
+            let currentUser = null;
+            let currentClass = null;
+            
+            // Tablarni almashtirish
+            registerTab.addEventListener('click', function() {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            });
+            
+            loginTab.addEventListener('click', function() {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            });
+            
+            // Sinf tanlovini yaratish
+            function createClassSelector(selectedClass) {
+                classSelector.innerHTML = '';
+                
+                allClasses.forEach(className => {
+                    const classOption = document.createElement('div');
+                    classOption.className = `class-option ${className === selectedClass ? 'active' : ''}`;
+                    classOption.textContent = className;
+                    classOption.dataset.class = className;
+                    
+                    classOption.addEventListener('click', function() {
+                        if (className === currentClass) return;
+                        
+                        timetableBody.classList.add('updating');
+                        
+                        setTimeout(() => {
+                            document.querySelectorAll('.class-option').forEach(opt => {
+                                opt.classList.remove('active');
+                            });
+                            
+                            this.classList.add('active');
+                            
+                            loadTimetable(className);
+                            updateUserClass(className);
+                            
+                            timetableBody.classList.remove('updating');
+                            
+                            showNotification(`${className} sinfi dars jadvali yuklandi`, "success");
+                        }, 500);
+                    });
+                    
+                    classSelector.appendChild(classOption);
+                });
+            }
+            
+            // Dars jadvalini yuklash
+            function loadTimetable(className) {
+                currentClass = className;
+                
+                timetableBody.innerHTML = '';
+                updateTimetableInfo(className);
+                
+                const lessonTimes = [
+                    "8:00 - 8:45",
+                    "8:55 - 9:40",
+                    "9:50 - 10:35",
+                    "10:55 - 11:40",
+                    "11:50 - 12:35",
+                    "12:45 - 13:30"
+                ];
+                
+                for (let i = 0; i < lessonTimes.length; i++) {
+                    const row = document.createElement('tr');
+                    
+                    const timeCell = document.createElement('td');
+                    timeCell.textContent = lessonTimes[i];
+                    row.appendChild(timeCell);
+                    
+                    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+                    
+                    days.forEach(day => {
+                        const cell = document.createElement('td');
+                        
+                        if (i === 3) {
+                            cell.className = 'break';
+                            cell.innerHTML = '<div>Tanaffus</div><div>20 daqiqa</div>';
+                        } else if (timetableData[className].days[day] && timetableData[className].days[day][i]) {
+                            const lesson = timetableData[className].days[day][i];
+                            cell.innerHTML = `
+                                <div class="subject">${lesson.subject}</div>
+                                <div class="teacher">${lesson.teacher}</div>
+                                <div class="room">${lesson.room}</div>
+                            `;
+                        } else {
+                            cell.innerHTML = '-';
+                        }
+                        
+                        row.appendChild(cell);
+                    });
+                    
+                    timetableBody.appendChild(row);
+                }
+            }
+            
+            // Jadval ma'lumotlarini yangilash
+            function updateTimetableInfo(className) {
+                if (timetableData[className] && timetableData[className].info) {
+                    timetableInfo.innerHTML = `
+                        <p>${timetableData[className].info}</p>
+                        <ul style="margin-top: 10px; color: #666; line-height: 1.8;">
+                            <li>Har bir dars 45 daqiqa davom etadi</li>
+                            <li>Darslar ertalab soat 8:00 da boshlanadi</li>
+                            <li>Har bir darsdan keyin 10 daqiqa tanaffus</li>
+                            <li>Katta tanaffus 4-dan keyin 20 daqiqa davom etadi</li>
+                            <li>Jami darslar: 6 ta har bir kuni</li>
+                        </ul>
+                    `;
+                }
+            }
+            
+            // Foydalanuvchi sinfini yangilash
+            function updateUserClass(className) {
+                document.getElementById('userClass').textContent = `${className} sinf`;
+                
+                if (currentUser) {
+                    currentUser.class = className;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    // Users ro'yxatida ham yangilash
+                    const userIndex = users.findIndex(u => u.email === currentUser.email);
+                    if (userIndex !== -1) {
+                        users[userIndex].class = className;
+                        localStorage.setItem('users', JSON.stringify(users));
+                    }
+                }
+            }
+            
+            // Ro'yxatdan o'tish
+            registerFormElement.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullName = document.getElementById('fullName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const userClass = document.getElementById('class').value;
+                
+                // Email mavjudligini tekshirish
+                if (users.some(u => u.email === email)) {
+                    showNotification("Bu email allaqachon ro'yxatdan o'tgan!", "error");
+                    return;
+                }
+                
+                // Yangi foydalanuvchi qo'shish
+                const newUser = {
+                    fullName: fullName,
+                    email: email,
+                    password: password,
+                    class: userClass
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                currentUser = newUser;
+                
+                const firstLetter = fullName.charAt(0).toUpperCase();
+                
+                document.getElementById('userName').textContent = fullName;
+                document.getElementById('userClass').textContent = `${userClass} sinf`;
+                document.getElementById('userAvatar').textContent = firstLetter;
+                
+                createClassSelector(userClass);
+                loadTimetable(userClass);
+                
+                authSection.classList.add('hidden');
+                timetableSection.classList.remove('hidden');
+                timetableSection.classList.add('fade-in');
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                registerFormElement.reset();
+                
+                showNotification(`Xush kelibsiz, ${fullName}! ${userClass} sinfi dars jadvali yuklandi.`, "success");
+            });
+            
+            // Kirish
+            loginFormElement.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // Foydalanuvchini qidirish
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    
+                    const firstLetter = user.fullName.charAt(0).toUpperCase();
+                    
+                    document.getElementById('userName').textContent = user.fullName;
+                    document.getElementById('userClass').textContent = `${user.class} sinf`;
+                    document.getElementById('userAvatar').textContent = firstLetter;
+                    
+                    createClassSelector(user.class);
+                    loadTimetable(user.class);
+                    
+                    authSection.classList.add('hidden');
+                    timetableSection.classList.remove('hidden');
+                    timetableSection.classList.add('fade-in');
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    
+                    loginFormElement.reset();
+                    
+                    showNotification(`Xush kelibsiz, ${user.fullName}!`, "success");
+                } else {
+                    showNotification("Email yoki parol noto'g'ri!", "error");
+                }
+            });
+            
+            // Chiqish
+            logoutBtn.addEventListener('click', function() {
+                currentUser = null;
+                currentClass = null;
+                localStorage.removeItem('currentUser');
+                
+                authSection.classList.remove('hidden');
+                authSection.classList.add('fade-in');
+                timetableSection.classList.add('hidden');
+                
+                // Formalarni tozalash
+                registerFormElement.reset();
+                loginFormElement.reset();
+                
+                showNotification("Siz tizimdan chiqdingiz", "info");
+            });
+            
+            // Avtomatik kirish
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                
+                document.getElementById('userName').textContent = currentUser.fullName;
+                document.getElementById('userClass').textContent = `${currentUser.class} sinf`;
+                document.getElementById('userAvatar').textContent = currentUser.fullName.charAt(0).toUpperCase();
+                
+                createClassSelector(currentUser.class);
+                loadTimetable(currentUser.class);
+                
+                authSection.classList.add('hidden');
+                timetableSection.classList.remove('hidden');
+                
+                showNotification(`Xush kelibsiz, ${currentUser.fullName}!`, "info");
+            }
+        });
+    </script>
+</body>
+</html>

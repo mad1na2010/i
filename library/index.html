@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onlayn Kutubxona | Zamonaviy Katalog</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        :root {
+            --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-secondary: #f0f2f5;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --accent: #667eea;
+            --accent-hover: #5a67d8;
+            --accent-light: #e9eef9;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --input-bg: white;
+            --badge-bg: #edf2f7;
+            --danger: #f56565;
+            --success: #48bb78;
+            --overlay: rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            --bg-secondary: #1a202c;
+            --card-bg: rgba(26, 32, 44, 0.95);
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --accent: #9f7aea;
+            --accent-hover: #b794f4;
+            --accent-light: #2d3748;
+            --border: #4a5568;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --nav-bg: rgba(26, 32, 44, 0.95);
+            --input-bg: #2d3748;
+            --badge-bg: #4a5568;
+            --danger: #c53030;
+            --success: #2f855a;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Main content */
+        .main-content {
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #9f7aea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Auth Buttons - HEADERDA KO'RINADI */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-login:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-register {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-register:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        /* User Info (logindan keyin ko'rinadi) */
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            background: var(--card-bg);
+            padding: 0.5rem 1.5rem 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .user-info.show {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), #9f7aea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            margin-left: 1rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            border-radius: 30px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), #9f7aea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--card-bg);
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .search-section input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-section input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-section button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-section button:hover {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.8rem;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Books Grid */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .book-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-cover {
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent), #9f7aea);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--badge-bg);
+            color: var(--text-primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .book-author {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .book-rating {
+            color: #fbbf24;
+            margin: 0.5rem 0;
+        }
+
+        .book-rating span {
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .book-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--accent-light);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        .book-format {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--badge-bg);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        /* Auth Modals */
+        .auth-modal {
+            max-width: 450px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header i {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .auth-header h2 {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input {
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            transform: scale(1.02);
+        }
+
+        .auth-btn {
+            background: var(--accent);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .auth-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer span {
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-footer span:hover {
+            color: var(--accent-hover);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>E-Kutubxona</span>
+            </div>
+            <div class="nav-buttons">
+                <!-- Auth Buttons - HEADERDA DOIM KO'RINADI -->
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-login" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </button>
+                    <button class="btn btn-register" onclick="openRegisterModal()">
+                        <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                    </button>
+                </div>
+                
+                <!-- User Info (logindan keyin ko'rinadi) -->
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">F</div>
+                    <span class="user-name" id="userName">Foydalanuvchi</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Onlayn Kutubxona Katalogi</h1>
+                <p>50,000+ kitoblar, elektron va audio formatda. Sevimli mualliflaringizni kashf eting!</p>
+                
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Kitoblar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Audio kitoblar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15K+</div>
+                        <div class="stat-label">Faol o'quvchilar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Kategoriyalar</div>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="search-section">
+                    <input type="text" placeholder="Kitob nomi yoki muallif..." id="searchInput">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Qidirish</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Barchasi</button>
+                    <button class="filter-btn" data-filter="badiiy">Badiiy</button>
+                    <button class="filter-btn" data-filter="ilmiy">Ilmiy</button>
+                    <button class="filter-btn" data-filter="tarixiy">Tarixiy</button>
+                    <button class="filter-btn" data-filter="falsafa">Falsafa</button>
+                    <button class="filter-btn" data-filter="psixologiya">Psixologiya</button>
+                    <button class="filter-btn" data-filter="biznes">Biznes</button>
+                    <button class="filter-btn" data-filter="dasturlash">Dasturlash</button>
+                </div>
+            </section>
+
+            <!-- Books Grid -->
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2024 E-Kutubxona. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content auth-modal">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <div class="auth-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Kirish</h2>
+            </div>
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Parol</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> Kirish
+                </button>
+            </form>
+            <div class="auth-footer">
+                Hisobingiz yo'qmi? <span onclick="switchToRegister()">Ro'yxatdan o'tish</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content auth-modal">
+            <span class="close-modal" onclick="closeRegisterModal()">&times;</span>
+            <div class="auth-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Ro'yxatdan o'tish</h2>
+            </div>
+            <form class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> To'liq ism</label>
+                    <input type="text" id="registerName" placeholder="Ism Familiya" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="registerEmail" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Parol</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Parolni takrorlang</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                </button>
+            </form>
+            <div class="auth-footer">
+                Hisobingiz bormi? <span onclick="switchToLogin()">Kirish</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeBookModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Loading animation
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 500);
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Books Data
+        const books = [
+            { id: 1, title: "O'tgan kunlar", author: "Abdulla Qodiriy", rating: 4.9, category: "badiiy", type: "elektron", description: "O'zbek adabiyotining sara asari.", year: 1926, pages: 412, language: "O'zbek", downloads: 15000 },
+            { id: 2, title: "Kecha va kunduz", author: "Cho'lpon", rating: 4.8, category: "badiiy", type: "elektron", description: "O'zbek romanchiligining rivojiga ulkan hissa qo'shgan asar", year: 1936, pages: 356, language: "O'zbek", downloads: 11000 },
+            { id: 3, title: "Dunyoning ishlari", author: "O'tkir Hoshimov", rating: 4.9, category: "badiiy", type: "elektron", description: "Zamonaviy o'zbek adabiyotining eng yaxshi asarlaridan", year: 2005, pages: 320, language: "O'zbek", downloads: 20000 },
+            { id: 4, title: "Kichkina shahzoda", author: "Antuan de Sent-Ekzyuperi", rating: 5.0, category: "badiiy", type: "audio", description: "Dunyoning eng mashhur falsafiy ertaklaridan biri", year: 1943, pages: 96, language: "O'zbek", downloads: 30000 },
+            { id: 5, title: "1984", author: "Jorj Oruell", rating: 4.9, category: "badiiy", type: "audio", description: "Distopik roman klassikasi", year: 1949, pages: 328, language: "O'zbek", downloads: 28000 },
+            { id: 6, title: "Python dasturlash", author: "John Doe", rating: 5.0, category: "dasturlash", type: "elektron", description: "Python tilini noldan o'rganish", year: 2024, pages: 600, language: "O'zbek", downloads: 5000 },
+            { id: 7, title: "Temur tuzuklari", author: "Amir Temur", rating: 4.9, category: "tarixiy", type: "elektron", description: "Buyuk sarkarda va davlat arbobi merosi", year: 1400, pages: 224, language: "O'zbek", downloads: 27000 },
+            { id: 8, title: "Sapiens", author: "Yuval Noah Harari", rating: 4.9, category: "tarixiy", type: "elektron", description: "Insoniyatning qisqa tarixi", year: 2011, pages: 512, language: "O'zbek", downloads: 30000 },
+            { id: 9, title: "7 odat", author: "Stephen Covey", rating: 4.9, category: "biznes", type: "audio", description: "Muvaffaqiyatli insonlarning 7 odati", year: 1989, pages: 432, language: "O'zbek", downloads: 18500 },
+            { id: 10, title: "Inson izlayotgan ma'no", author: "Viktor Frankl", rating: 5.0, category: "psixologiya", type: "elektron", description: "Logoterapiya asoslari", year: 1946, pages: 224, language: "O'zbek", downloads: 15000 }
+        ];
+
+        // Login state
+        let isLoggedIn = false;
+
+        // Display Books
+        function displayBooks(booksToShow) {
+            const grid = document.getElementById('booksGrid');
+            grid.innerHTML = '';
+            
+            booksToShow.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.onclick = () => showBookDetails(book.id);
+                
+                bookCard.innerHTML = `
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                        <span class="book-badge">${book.type}</span>
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">${book.author}</div>
+                        <div class="book-rating">
+                            ${getRatingStars(book.rating)}
+                            <span>${book.rating}</span>
+                        </div>
+                        <div>
+                            <span class="book-category">${getCategoryName(book.category)}</span>
+                            <span class="book-format"><i class="fas fa-download"></i> ${formatNumber(book.downloads)}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(bookCard);
+            });
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000) return (num/1000).toFixed(1) + 'K';
+            return num;
+        }
+
+        function getRatingStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) stars += '<i class="fas fa-star"></i>';
+                else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt"></i>';
+                else stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'badiiy': 'Badiiy', 'ilmiy': 'Ilmiy', 'tarixiy': 'Tarixiy',
+                'falsafa': 'Falsafa', 'psixologiya': 'Psixologiya',
+                'biznes': 'Biznes', 'dasturlash': 'Dasturlash'
+            };
+            return categories[category] || category;
+        }
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+
+        function closeBookModal() {
+            document.getElementById('bookModal').classList.remove('active');
+        }
+
+        function switchToRegister() {
+            closeLoginModal();
+            openRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeRegisterModal();
+            openLoginModal();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const name = email.split('@')[0];
+            
+            isLoggedIn = true;
+            
+            // Auth tugmalarini yashirish
+            document.getElementById('authButtons').style.display = 'none';
+            
+            // User infoni ko'rsatish
+            document.getElementById('userInfo').classList.add('show');
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+            
+            // Modalni yopish
+            closeLoginModal();
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirm) {
+                alert('Parollar mos kelmadi!');
+                return;
+            }
+            
+            const name = document.getElementById('registerName').value;
+            
+            isLoggedIn = true;
+            
+            // Auth tugmalarini yashirish
+            document.getElementById('authButtons').style.display = 'none';
+            
+            // User infoni ko'rsatish
+            document.getElementById('userInfo').classList.add('show');
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+            
+            // Modalni yopish
+            closeRegisterModal();
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            
+            // Auth tugmalarini qayta ko'rsatish
+            document.getElementById('authButtons').style.display = 'flex';
+            
+            // User infoni yashirish
+            document.getElementById('userInfo').classList.remove('show');
+        }
+
+        function showBookDetails(bookId) {
+            if (!isLoggedIn) {
+                openLoginModal();
+                return;
+            }
+            
+            const book = books.find(b => b.id === bookId);
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <i class="fas fa-book" style="font-size: 5rem; color: var(--accent);"></i>
+                </div>
+                <h2 style="margin-bottom: 1rem; color: var(--accent); font-size: 2rem;">${book.title}</h2>
+                <p><strong><i class="fas fa-user"></i> Muallif:</strong> ${book.author}</p>
+                <p><strong><i class="fas fa-tag"></i> Janr:</strong> ${getCategoryName(book.category)}</p>
+                <p><strong><i class="fas fa-microphone"></i> Format:</strong> ${book.type}</p>
+                <p><strong><i class="fas fa-calendar"></i> Yil:</strong> ${book.year}</p>
+                <p><strong><i class="fas fa-file-alt"></i> Sahifalar:</strong> ${book.pages}</p>
+                <p><strong><i class="fas fa-language"></i> Til:</strong> ${book.language}</p>
+                <p><strong><i class="fas fa-star"></i> Reyting:</strong> ${book.rating}</p>
+                <p style="margin: 1rem 0;">${book.description}</p>
+                <button style="width:100%; padding:1rem; background:var(--accent); color:white; border:none; border-radius:10px; font-weight:600; cursor:pointer;">
+                    <i class="fas fa-download"></i> Yuklab olish
+                </button>
+            `;
+            
+            document.getElementById('bookModal').classList.add('active');
+        }
+
+        // Filter Books
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                if (filter === 'all') {
+                    displayBooks(books);
+                } else {
+                    displayBooks(books.filter(book => book.category === filter));
+                }
+            });
+        });
+
+        // Search
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredBooks = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) ||
+                book.author.toLowerCase().includes(searchTerm)
+            );
+            displayBooks(filteredBooks);
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Initial display
+        displayBooks(books);
+    </script>
+</body>
+</html>
